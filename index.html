@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayang Bayangan SUKI</title>
+<meta name="claude:search" content="Halaman penjelasan untuk pertunjukan wayang bayangan dengan orang sungguhan sebagai wayang: kain putih disinari lampu dari belakang, para pemain bergerak tanpa suara, dan satu dalang bercerita. Ada diagram interaktif jarak lampu, wayang, dan kain, denah lapangan, trik bayangan, istilah wayang kulit, pembagian peran, dan jadwal latihan. Mirip panduan teater bayangan atau shadow play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-occasion: ajakan hangat untuk teman sekantor, jelas dan sedikit jenaka
+   IDEA panggung wayang kulit di malam hari: kelir yang menyala, bayangan hitam, kayu soga
+   PICTURE diagram samping lampu-wayang-kain-penonton yang bisa digeser, dan tampak dari kursi penonton
+   COLOUR soga gelap #1a100b, kelir #fff1d6 dengan cahaya #f3b867, merah wayang #d2412f, emas prada #d9a441
+   TYPE Bowlby One untuk judul, Plus Jakarta Sans untuk isi
+   LAYOUT judul melintang, gambar dua panel di bawahnya, lalu pita-pita bagian; di HP semua bertumpuk */
+:root{color-scheme:dark;--bg:#1a100b;--panel:#24170f;--line:#4b3324;--ink:#f6ead7;--muted:#cdb79c;--kelir:#fff1d6;--glow:#f3b867;--shade:#170d08;--red:#d2412f;--gold:#d9a441;--court:#2f5d8a;--rim:#7a2e2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:18px;margin:0 0 4px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--muted);max-width:62ch;margin-top:12px}
+.when{color:var(--glow);font-weight:600;margin-top:10px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--glow);outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.fig{position:relative;min-height:330px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--muted);margin-top:6px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.slide label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+input[type=range]{width:100%;height:44px;accent-color:var(--glow);background:transparent}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--glow)}button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+button[aria-pressed=true]{background:var(--glow);color:var(--shade);border-color:var(--glow)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.read div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.read b{display:block;font-size:22px;white-space:nowrap}
+.read span{font-size:13px;color:var(--muted)}
+#warn{min-height:22px;color:var(--glow);font-size:14px;margin-top:8px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rule{border-top:3px solid var(--red);padding-top:12px}
+.alt{background:var(--panel)}
+.flow{display:flex;border-radius:10px;overflow:hidden;margin:16px 0 8px}
+.flow div{min-width:86px;overflow-wrap:anywhere;padding:10px 8px;font-size:14px;line-height:1.3;border-right:2px solid var(--bg);color:var(--shade);font-weight:600}
+.flow div:last-child{border-right:0}
+.flow small{display:block;font-weight:400}
+.plan{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.plan .fig{min-height:360px;background:#130b07}
+ol.key{margin:0;padding-left:0;list-style:none}
+ol.key li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin-bottom:10px}
+ol.key i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--shade);font-weight:800;font-size:14px;display:grid;place-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card svg{width:100%;height:auto;display:block;border-radius:8px;margin-bottom:10px}
+.card p{font-size:15px;margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td:first-child{font-weight:800;white-space:nowrap}
+td:first-child em{font-weight:800}
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:14px}
+.role{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.role svg{height:64px;width:auto;display:block;margin-bottom:8px}
+.dates{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.dates li{display:grid;grid-template-columns:14em minmax(0,1fr);gap:14px;padding:10px 0 10px 16px;position:relative}
+.dates li::before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dates li.hot::before{background:var(--red)}
+.dates b{white-space:nowrap}
+.check{columns:2;column-gap:28px;padding-left:20px;margin:0}
+.check li{break-inside:avoid;margin-bottom:8px}
+.note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:860px){.stage,.ctrl,.plan{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.roles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.roles .role:last-child{grid-column:1/-1}}
+@media(max-width:760px){.flow small{display:none}}
+@media(max-width:600px){.rules,.cards,.roles{grid-template-columns:minmax(0,1fr)}.roles .role:last-child{grid-column:auto}.check{columns:1}.dates li{grid-template-columns:minmax(0,1fr);gap:2px}.fig{min-height:260px}.plan .fig{min-height:240px}.flow small{display:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);font-weight:400}.stack td:first-child::before{display:none}}
+@media(prefers-reduced-motion:no-preference){.glowpulse{animation:flick 3.2s ease-in-out infinite}@keyframes flick{0%,100%{opacity:.9}45%{opacity:1}60%{opacity:.82}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="raja" viewBox="20 -8 66 108"><path d="M41 7 44-4 48 3 52-6 56 3 60-3 59 8Z"/><circle cx="50" cy="11" r="9"/><path d="M44 20H56L60 56H40Z M56 24 78 9 82 13 58 33Z M44 24 26 40 29 44 45 32Z M41 55H49L44 100H35Z M51 55H59L69 99H60Z M80 6l14-14 3 3-14 14Z"/></symbol>
+  <symbol id="pun" viewBox="20 -8 66 108"><circle cx="46" cy="22" r="10"/><path d="M42 12c2-9 10-10 12-6-5-1-8 1-10 6Z"/><ellipse cx="50" cy="56" rx="23" ry="22"/><path d="M64 44 82 27 86 31 68 50Z M36 48 24 62 28 65 40 54Z M38 74H48L46 100H34Z M53 74H63L68 100H56Z"/></symbol>
+ </defs>
+</svg>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Wayang Bayangan SUKI</h1>
+  <p class="when">Kamis malam, 31 Desember 2026, di lapangan tenis belakang kantor</p>
+  <p class="lede">Kali ini kita sendiri yang jadi wayangnya. Kita berdiri di balik kain putih yang disinari lampu dari belakang, jadi penonton cuma melihat bayangan kita. Tujuh orang jadi wayang yang bergerak tanpa suara, satu orang jadi dalang yang bercerita dan bikin lucu, dan satu orang memegang musik.</p>
+  <div class="stage">
+   <div>
+    <div class="fig" id="side" role="img" aria-label="Diagram tampak samping: lampu, wayang, kain, dan penonton"><svg></svg></div>
+    <p class="cap">Tampak samping. Cahaya keluar dari lampu, terhalang badan wayang, lalu meninggalkan bayangan di kain.</p>
+   </div>
+   <div>
+    <div class="fig" id="front" role="img" aria-label="Yang dilihat penonton: bayangan di kain yang menyala"><svg></svg></div>
+    <p class="cap">Yang dilihat penonton. Raja bermahkota bisa kamu geser. Teman yang berperut buncit tetap berdiri dekat kain.</p>
+   </div>
+  </div>
+  <div class="ctrl">
+   <div class="slide">
+    <label for="pos"><span>Dekat lampu</span><span>Geser posisi raja</span><span>Dekat kain</span></label>
+    <input type="range" id="pos" min="0" max="100" value="45">
+    <div class="pre" role="group" aria-label="Posisi siap pakai">
+     <button type="button" data-v="95">Dekat kain</button>
+     <button type="button" data-v="50">Tengah</button>
+     <button type="button" data-v="4">Dekat lampu</button>
+    </div>
+   </div>
+   <div>
+    <div class="read">
+     <div><b id="rDist">0 m</b><span>jarak ke kain</span></div>
+     <div><b id="rTall">0 m</b><span>tinggi bayangan</span></div>
+     <div><b id="rSharp">tajam</b><span>ketajaman</span></div>
+    </div>
+    <p id="warn" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Bagian halaman">
+ <a href="#aturan">Aturan main</a><a href="#alur">Alur cerita</a><a href="#panggung">Tata panggung</a><a href="#trik">Trik bayangan</a><a href="#istilah">Istilah wayang</a><a href="#peran">Pembagian peran</a><a href="#jadwal">Jadwal</a>
+</nav>
+
+<section class="band" id="aturan">
+ <div class="wrap">
+  <h2>Tiga aturan main</h2>
+  <div class="rules">
+   <div class="rule"><h3>Wayang tidak bersuara</h3><p>Yang di balik kain sama sekali tidak bicara. Semua cerita disampaikan lewat gerak, seperti pantomim. Yang perlu kalian hafal itu urutan gerak, bukan kalimat.</p></div>
+   <div class="rule"><h3>Dalang satu-satunya suara</h3><p>Dalang bercerita, menyuarakan semua tokoh, dan melempar lelucon. Wayang tinggal mendengarkan dalang lalu bergerak sesuai ceritanya.</p></div>
+   <div class="rule"><h3>Yang terlihat cuma bayangan</h3><p>Wajah, warna baju, dan ekspresi tidak kelihatan. Siapa tokohnya ditentukan oleh bentuk badan, gerak yang besar dan jelas, serta properti kardus.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="alur">
+ <div class="wrap">
+  <h2>Alur 10–15 menit, meminjam pola wayang kulit</h2>
+  <p>Wayang kulit semalam suntuk kita padatkan jadi satu lakon pendek. Lakonnya sedang dipilih, tapi urutannya kira-kira seperti ini.</p>
+  <div class="flow" id="flow"></div>
+  <p class="note">Menit di atas hanya perkiraan, total sekitar 12 menit. Bisa dipanjangkan atau dipendekkan di bagian goro-goro.</p>
+ </div>
+</section>
+
+<section class="band" id="panggung">
+ <div class="wrap">
+  <h2>Tata panggung di lapangan tenis</h2>
+  <div class="plan">
+   <div>
+    <div class="fig" id="court" role="img" aria-label="Denah lapangan tenis dari atas dengan posisi kain, lampu, area wayang, dalang, dan penonton"><svg></svg></div>
+    <p class="cap">Usulan susunan, dilihat dari atas. Net dilepas, lalu kain dipasang melintang di garis tengah lapangan. Arah pastinya diputuskan saat cek lokasi.</p>
+   </div>
+   <ol class="key">
+    <li><i>1</i><div><b>Kain putih, sekitar 6 × 3 m.</b> Diregangkan di rangka (bambu atau pipa) dan diikat di bagian bawah supaya tidak berkibar kena angin.</div></li>
+    <li><i>2</i><div><b>Lampu, sekitar 6 m di belakang kain.</b> Tingginya kira-kira setinggi pinggang sampai dada. Proyektor kantor yang menampilkan layar putih polos juga bisa dipakai dan biasanya membuat bayangan lebih tajam.</div></li>
+    <li><i>3</i><div><b>Area main wayang</b> ada di antara lampu dan kain. Titik-titik penting nanti ditandai lakban di lantai.</div></li>
+    <li><i>4</i><div><b>Tempat tunggu wayang</b> ada di samping, di luar sorotan lampu, supaya bisa masuk dan keluar tanpa terlihat.</div></li>
+    <li><i>5</i><div><b>Dalang dan musik</b> di depan kain, di sisi penonton, memakai mikrofon dan sound system.</div></li>
+    <li><i>6</i><div><b>Penonton</b> duduk menghadap kain. Tidak boleh ada yang duduk di belakang kain.</div></li>
+   </ol>
+  </div>
+  <h3 style="margin-top:24px">Sebelum tampil</h3>
+  <ul class="check">
+   <li>Lampu tiang lapangan dan lampu gedung yang menyorot ke lapangan dimatikan. Cahaya hanya boleh datang dari satu lampu.</li>
+   <li>Malam tahun baru biasanya ramai kembang api dan petasan, jadi suara dalang wajib lewat mikrofon.</li>
+   <li>Kabel lampu dan sound system ditempel ke lantai supaya tidak tersandung saat gelap.</li>
+   <li>Siapkan rencana kalau hujan: terpal di atas rangka, atau pindah ke tempat beratap.</li>
+   <li>Uji coba bayangan dilakukan malam hari. Kalau dicoba siang, hasilnya tidak akan sama.</li>
+   <li>Lantai lapangan keras. Jangan ada gerakan lompat atau jatuh yang berbahaya.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="trik">
+ <div class="wrap">
+  <h2>Trik bayangan yang bisa bikin penonton tertawa</h2>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band" id="istilah">
+ <div class="wrap">
+  <h2>Istilah wayang yang kita pinjam</h2>
+  <p>Tidak perlu dihafal. Dalang bisa memakai istilah ini sebagai bumbu cerita.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Istilah</th><th>Di wayang kulit</th><th>Di pertunjukan kita</th></tr></thead>
+    <tbody id="terms"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="peran">
+ <div class="wrap">
+  <h2>Sembilan orang, tiga tugas</h2>
+  <div class="roles">
+   <div class="role"><svg viewBox="0 0 60 64" aria-hidden="true"><circle cx="24" cy="14" r="9" fill="var(--glow)"/><path d="M10 64c0-20 6-30 14-30s14 10 14 30Z" fill="var(--glow)"/><rect x="38" y="16" width="6" height="16" rx="3" fill="var(--red)"/><path d="M41 32v10" stroke="var(--red)" stroke-width="3"/></svg><h3>1 dalang</h3><p>Bercerita, menyuarakan semua tokoh, melempar lelucon, dan memberi aba-aba. Berdiri di depan kain dan terlihat penonton.</p></div>
+   <div class="role"><svg viewBox="0 0 60 64" aria-hidden="true"><rect x="8" y="14" width="30" height="46" rx="5" fill="var(--glow)"/><circle cx="23" cy="44" r="9" fill="var(--panel)"/><circle cx="23" cy="25" r="5" fill="var(--panel)"/><path d="M44 22c6 5 6 15 0 20M50 16c10 9 10 23 0 32" stroke="var(--red)" stroke-width="3" fill="none"/></svg><h3>1 operator musik</h3><p>Memutar gamelan, lagu, dan efek bunyi sesuai tanda dari dalang. Kalau perlu, sekalian menyalakan dan mematikan lampu.</p></div>
+   <div class="role"><svg viewBox="0 0 230 64" aria-hidden="true" id="seven"></svg><h3>7 wayang</h3><p>Bergerak tanpa suara di balik kain. Satu orang bisa memerankan lebih dari satu tokoh dengan berganti properti. Perannya dibagi setelah lakon dipilih.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="jadwal">
+ <div class="wrap">
+  <h2>Menuju 31 Desember</h2>
+  <p class="note">Rencana kasar, nanti disesuaikan dengan jadwal kantor.</p>
+  <ul class="dates" id="dates"></ul>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap"><p class="note">Disusun untuk tim SUKI, 9 Desember 2026. Lakon, naskah dalang, dan daftar kebutuhan menyusul setelah cerita dipilih.</p></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const L={lh:1.2,D:6,ph:1.65,ls:0.15,d2:5.5};
+let v=45;
+const dOf=x=>1.4+(5.7-1.4)*x/100;
+const NS='http://www.w3.org/2000/svg';
+
+function fig(id,x,yb,h,fill,extra){const w=h*66/108;return `<use href="#${id}" x="${x-w/2}" y="${yb-h}" width="${w}" height="${h}" fill="${fill}" ${extra||''}/>`}
+
+const side=$('#side svg'),front=$('#front svg'),court=$('#court svg');
+function drawSide(){
+ const W=side.clientWidth,H=side.clientHeight,pad=16,ww=10.4,wh=3.8;
+ const sc=Math.min((W-2*pad)/ww,(H-48)/wh);
+ const ox=pad+0.6*sc+((W-2*pad)-ww*sc)/2,gy=H-30;
+ const X=m=>ox+m*sc,Y=m=>gy-m*sc;
+ const d=dOf(v),k=L.D/d,top=L.lh+(L.ph-L.lh)*k,bot=Math.max(0,L.lh-L.lh*k);
+ const sx=X(L.D);
+ let g=`<defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#f3b867" stop-opacity=".55"/><stop offset="1" stop-color="#f3b867" stop-opacity=".08"/></linearGradient></defs>`;
+ g+=`<rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="#2f5d8a"/>`;
+ g+=`<polygon points="${X(0)+8},${Y(L.lh)} ${sx},${Y(3)} ${sx},${Y(0)}" fill="url(#beam)"/>`;
+ g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(L.lh)}" stroke="#8a6a52" stroke-width="3"/>`;
+ g+=`<rect x="${X(0)-10}" y="${Y(L.lh)-9}" width="20" height="18" rx="3" fill="#cdb79c"/><circle class="glowpulse" cx="${X(0)+10}" cy="${Y(L.lh)}" r="6" fill="#fff1d6"/>`;
+ g+=`<line x1="${sx-4}" y1="${Y(0)}" x2="${sx-4}" y2="${Y(3.15)}" stroke="#8a6a52" stroke-width="3"/>`;
+ g+=`<rect x="${sx-2}" y="${Y(3)}" width="5" height="${3*sc}" fill="#fff1d6"/>`;
+ g+=`<rect x="${sx+3}" y="${Y(Math.min(top,3))}" width="5" height="${(Math.min(top,3)-bot)*sc}" fill="#170d08" stroke="#d2412f" stroke-width="1"/>`;
+ g+=`<line x1="${X(0)+10}" y1="${Y(L.lh)}" x2="${sx}" y2="${Y(top)}" stroke="#f3b867" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+ g+=fig('pun',X(L.d2),Y(0),L.ph*sc*1.06,'#170d08');
+ g+=fig('raja',X(d),Y(0),L.ph*sc*1.06,'#170d08','stroke="#f3b867" stroke-width="1.2"');
+ for(const a of [7.3,8.3,9.3]){g+=`<rect x="${X(a)-0.22*sc}" y="${Y(0.45)}" width="${0.44*sc}" height="${0.45*sc}" fill="#4b3324"/><circle cx="${X(a)}" cy="${Y(1.2)}" r="${0.13*sc}" fill="#cdb79c"/><path d="M${X(a)-0.17*sc} ${Y(0.5)}q0 ${-0.55*sc} ${0.17*sc} ${-0.55*sc}q${0.17*sc} 0 ${0.17*sc} ${0.55*sc}Z" fill="#cdb79c"/>`}
+ const fs=W<520?12:14;
+ const t=(x,y,s,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${fs}" fill="#f6ead7" style="paint-order:stroke;stroke:#24170f;stroke-width:4px">${s}</text>`;
+ g+=t(X(0),Y(L.lh)-18,'Lampu')+t(sx,Y(3)-10,'Kain')+t(X(8.3),Y(1.2)-16,'Penonton')+t(X(d),Y(L.ph)-sc*0.32,'Wayang');
+ if(top>3)g+=t(sx-8,Y(Math.min(top,3.7))+4,'bayangan kepala lewat kain','end');
+ side.innerHTML=g;
+}
+function drawFront(){
+ const W=front.clientWidth,H=front.clientHeight,pad=18;
+ const sc=Math.min((W-2*pad)/5,(H-2*pad-30)/3);
+ const ox=(W-5*sc)/2,oy=pad,X=m=>ox+m*sc,Y=m=>oy+(3-m)*sc;
+ const d=dOf(v),k=L.D/d,k2=L.D/L.d2;
+ const pen=m=>L.ls*(L.D-m)/m;
+ let g=`<defs><radialGradient id="kel" cx=".42" cy=".55" r=".75"><stop offset="0" stop-color="#fff6e4"/><stop offset=".6" stop-color="#fde2b0"/><stop offset="1" stop-color="#e9a95a"/></radialGradient><clipPath id="cl"><rect x="${X(0)}" y="${Y(3)}" width="${5*sc}" height="${3*sc}"/></clipPath>`;
+ g+=`<filter id="b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${(pen(d)*sc/2).toFixed(2)}"/></filter><filter id="b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${(pen(L.d2)*sc/2).toFixed(2)}"/></filter></defs>`;
+ g+=`<rect x="${X(0)-6}" y="${Y(3)-6}" width="${5*sc+12}" height="${3*sc+12}" fill="#4b3324" rx="3"/>`;
+ g+=`<rect x="${X(0)}" y="${Y(3)}" width="${5*sc}" height="${3*sc}" fill="url(#kel)"/>`;
+ g+=`<g clip-path="url(#cl)"><g filter="url(#b2)">${fig('pun',X(3.7),Y(L.lh*(1-k2)),L.ph*k2*sc*1.06,'#1b0f09')}</g><g filter="url(#b1)">${fig('raja',X(1.6),Y(L.lh*(1-k)),L.ph*k*sc*1.06,'#1b0f09')}</g></g>`;
+ const hy=Y(0)+10;
+ for(let i=0;i<7;i++){const cx=W*(i+.5)/7;g+=`<circle cx="${cx}" cy="${hy+8}" r="13" fill="#0f0805"/><rect x="${cx-22}" y="${hy+16}" width="44" height="30" rx="14" fill="#0f0805"/>`}
+ front.innerHTML=g;
+ $('#rDist').textContent=(L.D-d).toFixed(1).replace('.',',')+' m';
+ $('#rTall').textContent=(L.ph*k).toFixed(1).replace('.',',')+' m';
+ const p=pen(d);$('#rSharp').textContent=p<0.03?'tajam':p<0.12?'agak kabur':'kabur';
+ const top=L.lh+(L.ph-L.lh)*k;
+ $('#warn').textContent=top>3?'Kepala raja keluar dari batas atas kain. Cocok untuk raksasa yang muncul tiba-tiba.':k>1.6?'Bayangan membesar. Makin dekat lampu, makin besar dan makin kabur.':'Dekat kain, bayangan hampir seukuran badan dan paling tajam.';
+ document.querySelectorAll('.pre button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v)));
+}
+function drawCourt(){
+ const W=court.clientWidth,H=court.clientHeight,pad=14;
+ const wx0=-2.2,wx1=26,wy0=-1.8,wy1=12.8;
+ const sc=Math.min((W-2*pad)/(wx1-wx0),(H-2*pad)/(wy1-wy0));
+ const ox=(W-(wx1-wx0)*sc)/2-wx0*sc,oy=(H-(wy1-wy0)*sc)/2-wy0*sc;
+ const X=m=>ox+m*sc,Y=m=>oy+m*sc;
+ const r=(x,y,w,h,f,ex)=>`<rect x="${X(x)}" y="${Y(y)}" width="${w*sc}" height="${h*sc}" fill="${f}" ${ex||''}/>`;
+ const ln=(a,b,c,dd,col,wd,ex)=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(dd)}" stroke="${col}" stroke-width="${wd}" ${ex||''}/>`;
+ let g=r(wx0,wy0,wx1-wx0,wy1-wy0,'#7a2e2e')+r(0,0,23.77,10.97,'#2f5d8a');
+ const wl='#dfe7ef';
+ g+=r(0,0,23.77,10.97,'none',`stroke="${wl}" stroke-width="1.5"`)+ln(0,1.37,23.77,1.37,wl,1)+ln(0,9.6,23.77,9.6,wl,1)+ln(5.49,1.37,5.49,9.6,wl,1)+ln(18.28,1.37,18.28,9.6,wl,1)+ln(5.49,5.485,18.28,5.485,wl,1);
+ g+=`<polygon points="${X(5.9)},${Y(5.485)} ${X(11.885)},${Y(2.485)} ${X(11.885)},${Y(8.485)}" fill="#f3b867" opacity=".3"/>`;
+ g+=r(7,2.9,4.5,5.2,'#170d08','opacity=".45" stroke="#f3b867" stroke-dasharray="4 3"');
+ g+=r(7.6,0.2,3.6,1.6,'#170d08','opacity=".55"');
+ g+=ln(11.885,2.485,11.885,8.485,'#fff1d6',Math.max(4,sc*0.25));
+ g+=`<circle cx="${X(5.9)}" cy="${Y(5.485)}" r="${Math.max(5,sc*0.35)}" fill="#fff1d6"/>`;
+ g+=r(12.6,9.1,1.6,1.3,'#d2412f');
+ for(let cx=15;cx<=21;cx+=1.2)for(let cy=2.4;cy<=8.6;cy+=1.05)g+=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="${Math.max(2.5,sc*0.22)}" fill="#cdb79c"/>`;
+ g+=`<circle cx="${X(-1.3)}" cy="${Y(-1)}" r="${Math.max(4,sc*0.3)}" fill="#cdb79c" stroke="#d2412f" stroke-width="2"/>`;
+ const mk=(x,y,n)=>{const rr=W<520?9:12;return `<circle cx="${X(x)}" cy="${Y(y)}" r="${rr}" fill="#d9a441" stroke="#130b07" stroke-width="2"/><text x="${X(x)}" y="${Y(y)+(W<520?4:5)}" text-anchor="middle" font-size="${W<520?11:13}" font-weight="800" fill="#170d08">${n}</text>`};
+ g+=mk(12.9,1.6,1)+mk(5.9,7.3,2)+mk(9.25,5.5,3)+mk(9.4,1,4)+mk(13.4,11.4,5)+mk(18,1.2,6);
+ const fs=W<520?11:13;
+ g+=`<text x="${X(-1.3)+14}" y="${Y(-1)+4}" font-size="${fs}" fill="#f6ead7" style="paint-order:stroke;stroke:#7a2e2e;stroke-width:4px">lampu lapangan dimatikan</text>`;
+ court.innerHTML=g;
+}
+const flow=[['Gunungan dan jejer',2.5,'pembuka, tokoh, masalah','#d9a441'],['Masalah memuncak',3,'cerita berjalan','#fde2b0'],['Goro-goro',3,'banyolan punakawan','#d2412f'],['Perang',2.5,'adegan seru','#f3b867'],['Tancep kayon',1.5,'penyelesaian','#d9a441']];
+$('#flow').innerHTML=flow.map(f=>`<div style="flex:${f[1]};background:${f[3]}">${f[0]}<small>${f[2]}, ±${String(f[1]).replace('.',',')}'</small></div>`).join('');
+
+const U=(id,x,yb,h,ex)=>{const w=h*66/108;return `<use href="#${id}" x="${x-w/2}" y="${yb-h}" width="${w}" height="${h}" fill="#1b0f09" ${ex||''}/>`};
+const cards=[
+ ['Jadi raksasa',U('raja',58,128,120,'opacity=".92"')+U('pun',128,96,46),'Melangkah pelan ke arah lampu. Bayangan membesar sampai menutupi teman yang berdiri dekat kain.'],
+ ['Lenyap seketika',U('pun',52,96,50)+U('pun',112,96,50,'fill="none" stroke="#1b0f09" stroke-dasharray="3 3"')+'<path d="M74 60h22" stroke="#1b0f09" stroke-width="2"/><path d="M92 55l6 5-6 5" fill="none" stroke="#1b0f09" stroke-width="2"/>','Melangkah ke samping keluar dari sorotan lampu. Bayangan hilang tanpa jejak, lalu bisa muncul lagi di sisi lain.'],
+ ['Menyatu jadi makhluk aneh',U('raja',72,98,84)+U('raja',88,98,84)+U('raja',80,98,84,'transform="translate(160 0) scale(-1 1)"'),'Dua atau tiga orang berdiri berimpit. Bayangannya jadi satu tubuh dengan banyak tangan atau dua kepala.'],
+ ['Ditelan bulat-bulat',U('raja',60,140,150)+U('pun',122,96,44),'Si raksasa membuka tangan, lalu teman dekat kain melangkah ke dalam bayangannya. Dari depan terlihat seperti ditelan.'],
+ ['Gerak lebar dan menyamping',U('raja',80,96,70),'Badan menyamping lebih jelas daripada menghadap depan. Tangan dan kaki dijauhkan dari badan supaya bentuknya terbaca.'],
+ ['Properti kardus',U('pun',50,96,52)+'<path d="M96 96V56h34v40Z M104 56v-6h18v6" fill="#1b0f09"/><path d="M118 40l12-22 4 2-10 22Z" fill="#1b0f09"/>','Wajah tidak terlihat, jadi mahkota, keris, tas kerja, atau tumpukan berkas dari kardus yang memberi tahu siapa tokohnya.']
+];
+$('#cards').innerHTML=cards.map(c=>`<div class="card"><svg viewBox="0 0 160 100" aria-hidden="true"><defs><radialGradient id="cg" cx=".45" cy=".55" r=".8"><stop offset="0" stop-color="#fff6e4"/><stop offset="1" stop-color="#eaa95a"/></radialGradient></defs><rect width="160" height="100" fill="url(#cg)"/>${c[1]}</svg><h3>${c[0]}</h3><p>${c[2]}</p></div>`).join('');
+
+const terms=[
+ ['Kelir','Kain putih yang dibentang pada rangka, tempat bayangan wayang tampil.','Kain putih sekitar 6 × 3 m yang menghadap penonton.'],
+ ['Blencong','Lampu minyak di atas kepala dalang. Nyalanya yang bergoyang membuat bayangan tampak hidup.','Satu lampu sorot atau proyektor di belakang kain.'],
+ ['Dalang','Satu orang yang menggerakkan semua wayang, menyuarakan semua tokoh, dan memimpin jalannya pertunjukan.','Tetap satu orang yang bercerita dan menyuarakan semua tokoh. Bedanya, wayangnya bergerak sendiri.'],
+ ['Gunungan (kayon)','Wayang berbentuk gunung di tengah kelir. Dicabut saat lakon dimulai, dipakai sebagai tanda pergantian adegan, dan ditancapkan lagi di akhir.','Gunungan kardus besar yang dibawa satu wayang: di awal, saat pindah adegan, dan di penutup.'],
+ ['Tancep kayon','Saat gunungan ditancapkan kembali, tanda pertunjukan selesai.','Adegan penutup sebelum lampu dimatikan.'],
+ ['Punakawan','Semar, Gareng, Petruk, dan Bagong: abdi yang lucu, bijak, dan boleh menyindir siapa saja.','Tokoh lucu kita. Lewat merekalah dalang menyindir urusan kantor.'],
+ ['Goro-goro','Adegan saat punakawan muncul dan bercanda, biasanya di tengah pertunjukan.','Adegan paling lucu, di tengah lakon.'],
+ ['Keprak dan cempala','Bunyi ketukan dalang, dari lempeng logam yang dipukul kaki dan pemukul kayu yang dipegang tangan. Menandai adegan dan menjadi efek bunyi.','Ketukan jadi aba-aba bagi wayang, misalnya tanda mulai bergerak atau berhenti. Kodenya disepakati saat latihan.'],
+ ['Lakon carangan','Cerita karangan dalang di luar pakem Mahabharata atau Ramayana.','Cerita kita sendiri. Boleh nyambung ke kantor, asal nama pegawai dipelesetkan.']
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#terms').innerHTML=terms.map(t=>`<tr><td><em>${esc(t[0])}</em></td><td data-l="Di wayang kulit">${esc(t[1])}</td><td data-l="Di pertunjukan kita">${esc(t[2])}</td></tr>`).join('');
+
+$('#seven').innerHTML=Array.from({length:7},(_,i)=>`<use href="#${i%3===1?'pun':'raja'}" x="${i*32}" y="2" width="38" height="62" fill="var(--glow)"/>`).join('');
+
+const dates=[
+ ['Rabu–Jumat, 9–11 Des','Semua membaca halaman ini. Lakon dipilih.'],
+ ['Senin–Jumat, 14–18 Des','Naskah dalang selesai dan peran dibagi. Uji coba bayangan pertama di malam hari dengan kain dan lampu seadanya.'],
+ ['Senin–Rabu, 21–23 Des','Latihan per adegan dan membuat properti kardus.'],
+ ['Jumat, 25 Des','Libur Natal.'],
+ ['Senin–Rabu, 28–30 Des','Gladi di lapangan tenis malam hari dengan kain, lampu, dan sound system yang sebenarnya.'],
+ ['Kamis, 31 Des','Pasang panggung sore hari, cek gelapnya setelah magrib, lalu tampil malam.',1]
+];
+$('#dates').innerHTML=dates.map(x=>`<li class="${x[2]?'hot':''}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+
+const draw=()=>{drawSide();drawFront()};
+const pos=$('#pos');
+pos.addEventListener('input',()=>{v=+pos.value;draw()});
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{v=+b.dataset.v;pos.value=v;draw()}));
+const roSide=new ResizeObserver(drawSide);roSide.observe(side);
+const roFront=new ResizeObserver(drawFront);roFront.observe(front);
+const roCourt=new ResizeObserver(drawCourt);roCourt.observe(court);
+draw();drawCourt();
+}
+</script>
+</body>
+</html>
