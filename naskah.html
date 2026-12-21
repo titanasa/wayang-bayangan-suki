@@ -201,7 +201,8 @@ footer{border-top:1px solid var(--line)}
 <section class="band" id="naskah">
  <div class="wrap">
   <h2>Naskah</h2>
-  <p>Kiri: yang diucapkan dalang. Kanan: gerak tiap wayang. Pilih tokohmu untuk menyorot bagianmu sendiri.</p>
+  <p>Kiri: semua yang diucapkan dalang. Kanan: gerak tiap wayang. Pilih tokohmu untuk menyorot bagianmu sendiri.</p>
+  <p><b>Wayang tidak pernah bicara.</b> Kalimat "menirukan Bima" atau "menirukan Semar" berarti dalang yang mengucapkannya dengan suara tokoh itu. Saat itu wayangnya cukup menggerakkan tangan atau kepala supaya penonton tahu siapa yang sedang "bicara".</p>
   <div class="tools" role="group" aria-label="Sorot bagian" id="filter"></div>
   <label class="toggle"><input type="checkbox" id="short"> Versi pendek ±7 menit: sembunyikan bagian bertanda [P]</label>
   <div id="script"></div>
@@ -398,7 +399,7 @@ const keysOf=w=>GROUP[w]||[w];
 $('#script').innerHTML=S.map(sc=>`<section class="scene"><header><h3>Adegan ${sc.n}: ${esc(sc.t)}</h3><span>${sc.time}</span></header><p class="gist">${esc(sc.gist)}</p>${sc.b.map(b=>{
  const who=new Set();(b.g||[]).forEach(([w])=>keysOf(w).forEach(k=>who.add(k)));if(b.d)who.add('D');if(b.m||b.k)who.add('M');if(b.k)who.add('D');
  const cues=(b.k?`<span class="chip k">Ketukan: ${esc(b.k)}</span>`:'')+(b.m?`<span class="chip m">Musik: ${esc(b.m)}</span>`:'');
- const say=(b.d||[]).map(([s,n,t])=>`<p><b>${esc(s)}</b>${n?` <i>(${esc(n)})</i>`:''}: ${esc(t).replace(/ \/ /g,'<br>')}</p>`).join('')||'<p><i>(tanpa ucapan dalang)</i></p>';
+ const say=(b.d||[]).map(([s,n,t])=>{const as=s==='Dalang'?'':`, menirukan ${s}`;const note=(as||n)?` <i>(${esc(as.slice(2))}${as&&n?', ':''}${esc(n)})</i>`:'';return `<p><b>Dalang</b>${note}: ${esc(t).replace(/ \/ /g,'<br>')}</p>`}).join('')||'<p><i>(dalang diam, musik saja)</i></p>';
  const mv=(b.g||[]).map(([w,t])=>`<li data-w="${keysOf(w).join(' ')}"><b>${esc(label(w))}</b>${esc(t)}</li>`).join('');
  return `<article class="beat${b.cut?' cut':''}" data-who="${[...who].join(' ')}">${cues?`<div class="cues">${cues}</div>`:''}<div class="say">${say}</div><ul class="moves">${mv}</ul></article>`}).join('')}</section>`).join('');
 
