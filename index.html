@@ -70,6 +70,9 @@ ol.key i{font-style:normal;width:26px;height:26px;border-radius:50%;background:v
 .lk dt{font-weight:800;margin-top:6px}
 .lk dd{margin:0;color:var(--ink)}
 .lk button{margin-top:auto;align-self:flex-start}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--glow);color:var(--shade);font-weight:800;text-decoration:none}
+.go:hover,.go:focus-visible{background:var(--kelir);outline:none}
+.lk.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin-top:16px}
 .band:not(.alt) .card,.band:not(.alt) .role{background:var(--panel)}
 .alt .fig{background:var(--bg)}
 .scroll{overflow-x:auto}
@@ -142,7 +145,7 @@ footer{border-top:1px solid var(--line)}
 </header>
 
 <nav class="nav" aria-label="Bagian halaman">
- <a href="#aturan">Aturan main</a><a href="#lakon">Pilih lakon</a><a href="#alur">Alur cerita</a><a href="#panggung">Tata panggung</a><a href="#trik">Trik bayangan</a><a href="#istilah">Istilah wayang</a><a href="#peran">Pembagian peran</a><a href="#jadwal">Jadwal</a>
+ <a href="#aturan">Aturan main</a><a href="#lakon">Lakon terpilih</a><a href="#alur">Alur cerita</a><a href="#panggung">Tata panggung</a><a href="#trik">Trik bayangan</a><a href="#istilah">Istilah wayang</a><a href="#peran">Pembagian peran</a><a href="#jadwal">Jadwal</a>
 </nav>
 
 <section class="band" id="aturan">
@@ -158,19 +161,19 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band alt" id="lakon">
  <div class="wrap">
-  <h2>Pilih lakonnya</h2>
-  <p>Ada empat calon cerita. Semuanya mengandalkan alur cerita dan celotehan dalang, jadi gerak wayang cukup yang sederhana: berjalan, menunjuk, membungkuk, berlutut, serta mendekat atau menjauh dari lampu. Tidak ada adegan api, terbang, atau akrobat. Baca semuanya, lalu kirim pilihanmu ke grup WA. Tombol di tiap kartu menyalin pilihanmu supaya tinggal ditempel.</p>
+  <h2>Lakon terpilih: Bima Mengejar Target</h2>
+  <p>Kita sudah memilih. Naskah lengkapnya, termasuk pembagian peran, kode posisi, daftar musik, daftar kebutuhan, dan jadwal latihan, ada di halaman naskah. Di sana kamu bisa menyorot bagian tokohmu sendiri.</p>
+  <p><a class="go" href="naskah.html">Buka naskah Bima Mengejar Target →</a></p>
   <div class="cards lk" id="lakonCards"></div>
-  <p id="copied" class="note" aria-live="polite"></p>
  </div>
 </section>
 
 <section class="band" id="alur">
  <div class="wrap">
-  <h2>Alur 10–15 menit, meminjam pola wayang kulit</h2>
-  <p>Wayang kulit semalam suntuk kita padatkan jadi satu lakon pendek. Lakon mana pun yang terpilih, urutannya kira-kira seperti ini.</p>
+  <h2>Alur ±8 menit, meminjam pola wayang kulit</h2>
+  <p>Wayang kulit semalam suntuk kita padatkan jadi satu lakon pendek. Slot pentas seni sekitar 10 menit per tim, sudah termasuk jalan L-way, jadi naskahnya dibuat ±8 menit.</p>
   <div class="flow" id="flow"></div>
-  <p class="note">Menit di atas hanya perkiraan, total sekitar 12 menit. Bisa dipanjangkan atau dipendekkan di bagian goro-goro.</p>
+  <p class="note">Menit di atas hanya perkiraan. Kalau waktunya mepet, bagian bertanda [P] di naskah bisa dipotong sehingga jadi ±7 menit.</p>
  </div>
 </section>
 
@@ -230,7 +233,7 @@ footer{border-top:1px solid var(--line)}
   <div class="roles">
    <div class="role"><svg viewBox="0 0 60 64" aria-hidden="true"><circle cx="24" cy="14" r="9" fill="var(--glow)"/><path d="M10 64c0-20 6-30 14-30s14 10 14 30Z" fill="var(--glow)"/><rect x="38" y="16" width="6" height="16" rx="3" fill="var(--red)"/><path d="M41 32v10" stroke="var(--red)" stroke-width="3"/></svg><h3>1 dalang</h3><p>Bercerita, menyuarakan semua tokoh, melempar lelucon, dan memberi aba-aba. Berdiri di depan kain dan terlihat penonton.</p></div>
    <div class="role"><svg viewBox="0 0 60 64" aria-hidden="true"><rect x="8" y="14" width="30" height="46" rx="5" fill="var(--glow)"/><circle cx="23" cy="44" r="9" fill="var(--panel)"/><circle cx="23" cy="25" r="5" fill="var(--panel)"/><path d="M44 22c6 5 6 15 0 20M50 16c10 9 10 23 0 32" stroke="var(--red)" stroke-width="3" fill="none"/></svg><h3>1 PIC musik</h3><p>Semua musik dan efek bunyi diputar dari laptop atau HP lewat speaker, sesuai tanda dari dalang. PIC musik menyusun daftar putarnya dan, kalau perlu, sekalian menyalakan dan mematikan lampu.</p></div>
-   <div class="role"><svg viewBox="0 0 230 64" aria-hidden="true" id="seven"></svg><h3>7 wayang</h3><p>Bergerak tanpa suara di balik kain. Satu orang bisa memerankan lebih dari satu tokoh dengan berganti properti. Perannya dibagi setelah lakon dipilih.</p></div>
+   <div class="role"><svg viewBox="0 0 230 64" aria-hidden="true" id="seven"></svg><h3>7 wayang</h3><p>Bergerak tanpa suara di balik kain: Prabu Kakapura, Bima, Semar, Gareng, Petruk, Bagong, dan Wajib Pajak Sakti yang juga jadi Buto Tunggakan. Rinciannya ada di <a href="naskah.html#pemain" style="color:var(--glow)">halaman naskah</a>.</p></div>
   </div>
  </div>
 </section>
@@ -238,13 +241,13 @@ footer{border-top:1px solid var(--line)}
 <section class="band alt" id="jadwal">
  <div class="wrap">
   <h2>Menuju 31 Desember</h2>
-  <p class="note">Rencana kasar, nanti disesuaikan dengan jadwal kantor.</p>
+  <p class="note">Latihan mulai Minggu, 27 Des. Agenda tiap latihan ada di <a href="naskah.html#latihan" style="color:var(--glow)">halaman naskah</a>.</p>
   <ul class="dates" id="dates"></ul>
  </div>
 </section>
 
 <footer class="band">
- <div class="wrap"><p class="note">Disusun untuk tim SUKI, 9 Desember 2026. Naskah dalang dan daftar kebutuhan menyusul setelah lakon dipilih.</p></div>
+ <div class="wrap"><p class="note">Disusun untuk tim SUKI, 9 Desember 2026. Diperbarui 21 Desember 2026 setelah lakon dipilih.</p></div>
 </footer>
 
 <script>
@@ -329,8 +332,8 @@ function drawCourt(){
  g+=`<text x="${X(-1.3)+14}" y="${Y(-1)+4}" font-size="${fs}" fill="#f6ead7" style="paint-order:stroke;stroke:#7a2e2e;stroke-width:4px">lampu lapangan dimatikan</text>`;
  court.innerHTML=g;
 }
-const flow=[['Gunungan dan jejer',2.5,'pembuka, tokoh, masalah','#d9a441'],['Masalah memuncak',3,'cerita berjalan','#fde2b0'],['Goro-goro',3,'banyolan punakawan','#d2412f'],['Perang',2.5,'adegan seru','#f3b867'],['Tancep kayon',1.5,'penyelesaian','#d9a441']];
-$('#flow').innerHTML=flow.map(f=>`<div style="flex:${f[1]};background:${f[3]}">${f[0]}<small>${f[2]}, ±${String(f[1]).replace('.',',')}'</small></div>`).join('');
+const flow=[['Bedhol kayon dan jejer',2.5,'pembuka, raja memberi tugas','#d9a441'],['Mengejar Wajib Pajak',1.5,'yang selalu lenyap','#fde2b0'],['Goro-goro',1.75,'banyolan punakawan','#d2412f'],['Perang',1.5,'melawan Buto Tunggakan','#f3b867'],['Tancep kayon',1,'target tercapai','#d9a441']];
+$('#flow').innerHTML=flow.map(f=>`<div style="flex:${f[1]};background:${f[3]}">${f[0]}<small>${f[2]}, ±${String(f[1]).replace('.',',')} mnt</small></div>`).join('');
 
 const U=(id,x,yb,h,ex)=>{const w=h*66/108;return `<use href="#${id}" x="${x-w/2}" y="${yb-h}" width="${w}" height="${h}" fill="#1b0f09" ${ex||''}/>`};
 const cards=[
@@ -344,13 +347,13 @@ const cards=[
 $('#cards').innerHTML=cards.map(c=>`<div class="card"><svg viewBox="0 0 160 100" aria-hidden="true"><defs><radialGradient id="cg" cx=".45" cy=".55" r=".8"><stop offset="0" stop-color="#fff6e4"/><stop offset="1" stop-color="#eaa95a"/></radialGradient></defs><rect width="160" height="100" fill="url(#cg)"/>${c[1]}</svg><h3>${c[0]}</h3><p>${c[2]}</p></div>`).join('');
 
 const lakon=[
- ['Bima Mengejar Target','Tokoh wayang nyasar ke kantor','Malam 31 Desember. Prabu Kakapura mengutus Bima dan para punakawan mengejar target penerimaan sebelum tengah malam. Di jalan mereka bertemu Buto Tunggakan dan Wajib Pajak sakti yang selalu punya alasan.','Berjalan, menunjuk, mengetuk pintu, dan kaget. Buto Tunggakan cukup melangkah ke arah lampu supaya membesar. Wajib Pajak sakti cukup melangkah ke samping supaya lenyap.',U('raja',56,140,150)+U('pun',124,96,44)],
+ ['Bima Mengejar Target','Tokoh wayang nyasar ke kantor','Malam 31 Desember. Prabu Kakapura mengutus Bima dan para punakawan mengejar target sebelum tutup buku. Wajib Pajak Sakti selalu lenyap setiap didekati, lalu muncul Buto Tunggakan yang makin besar setiap kali ada yang bilang "nanti saja". Ternyata yang menang bukan gada, tapi pelayanan.','Berjalan, menunjuk, mengetuk pintu, dan kaget. Buto Tunggakan cukup melangkah ke arah lampu supaya membesar. Wajib Pajak sakti cukup melangkah ke samping supaya lenyap.',U('raja',56,140,150)+U('pun',124,96,44)],
  ['Rahwana dan Gudang Lantai Tiga','Parodi Ramayana','Rahwana menculik Sinta dan menyembunyikannya di gudang lantai tiga. Hanoman mencarinya di antara barang-barang tua yang ternyata bisa bicara, tentu lewat suara dalang.','Berjalan mengendap, mencari, dan berbalik kaget. Rahwana berkepala sepuluh cukup lima orang berdiri berjajar rapat. Barang tua cukup kardus berbentuk kursi atau printer yang dibawa sambil berjalan.',[60,70,80,90,100].map(x=>U('raja',x,98,80)).join('')],
  ['Wahyu Cuti Akhir Tahun','Parodi lakon wahyu','Dewa Narada turun membawa wahyu cuti akhir tahun, tapi jatahnya cuma satu. Para Pandawa berlomba merebutnya dengan seribu alasan, sampai Semar mengingatkan bahwa kantor tetap harus ada yang jaga.','Berjalan, berlutut memohon, pura-pura sakit, dan berebut satu gulungan kertas. Lucunya datang dari alasan-alasan yang diucapkan dalang.',U('raja',40,98,72)+U('raja',40,98,72,'transform="translate(160 0) scale(-1 1)"')+U('pun',80,98,40)+'<rect x="66" y="24" width="28" height="9" rx="4.5" fill="#1b0f09"/>'],
  ['Petruk Jadi Kepala Kantor Sehari','Plesetan lakon Petruk Dadi Ratu','Petruk tak sengaja memegang jimat dan jadi pimpinan selama sehari. Semua berkas ditandatangani, semua cuti disetujui, dan lapangan tenis mau dijadikan kolam ikan, sampai Semar turun tangan.','Duduk, menandatangani, dan menunjuk-nunjuk memerintah. Petruk cukup melangkah ke arah lampu setiap kali makin berkuasa, lalu mundur lagi di akhir.',U('pun',30,96,34)+U('pun',72,96,56)+U('pun',124,100,86)]
 ];
-$('#lakonCards').innerHTML=lakon.map((c,i)=>`<div class="card"><svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" fill="url(#cg)"/>${c[4]}</svg><span class="kind">${c[1]}</span><h3>${c[0]}</h3><dl><dt>Ceritanya</dt><dd>${c[2]}</dd><dt>Gerak yang dibutuhkan</dt><dd>${c[3]}</dd></dl><button type="button" data-i="${i}">Salin pilihan untuk WA</button></div>`).join('');
-$('#lakonCards').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const t='Aku pilih lakon: '+lakon[+b.dataset.i][0];try{await navigator.clipboard.writeText(t);$('#copied').textContent='Tersalin: "'+t+'". Tinggal tempel di grup WA.'}catch(err){$('#copied').textContent='Tidak bisa menyalin otomatis. Ketik saja di grup: '+t}});
+$('#lakonCards').classList.add('one');
+$('#lakonCards').innerHTML=[lakon[0]].map(c=>`<div class="card"><svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" fill="url(#cg)"/>${c[4]}</svg><span class="kind">${c[1]}</span><h3>${c[0]}</h3><dl><dt>Ceritanya</dt><dd>${c[2]}</dd><dt>Gerak yang dibutuhkan</dt><dd>${c[3]}</dd></dl></div>`).join('');
 
 const terms=[
  ['Kelir','Kain putih yang dibentang pada rangka, tempat bayangan wayang tampil.','Kain putih sekitar 6 × 3 m yang menghadap penonton.'],
@@ -369,12 +372,11 @@ $('#terms').innerHTML=terms.map(t=>`<tr><td><em>${esc(t[0])}</em></td><td data-l
 $('#seven').innerHTML=Array.from({length:7},(_,i)=>`<use href="#${i%3===1?'pun':'raja'}" x="${i*32}" y="2" width="38" height="62" fill="var(--glow)"/>`).join('');
 
 const dates=[
- ['Rabu–Jumat, 9–11 Des','Semua membaca halaman ini, lalu memilih lakon lewat grup WA.'],
- ['Senin–Jumat, 14–18 Des','Naskah dalang selesai dan peran dibagi. Uji coba bayangan pertama di malam hari dengan kain dan lampu seadanya.'],
- ['Senin–Rabu, 21–23 Des','Latihan per adegan dan membuat properti kardus.'],
- ['Jumat, 25 Des','Libur Natal.'],
- ['Senin–Rabu, 28–30 Des','Gladi di lapangan tenis malam hari dengan kain, lampu, dan sound system yang sebenarnya.'],
- ['Kamis, 31 Des','Pasang panggung sore hari, cek gelapnya setelah magrib, lalu tampil malam.',1]
+ ['Senin–Rabu, 21–23 Des','Naskah dibagikan, peran dibagi, bahan dibeli, dan properti kardus dibuat bareng hari Rabu sore.'],
+ ['Kamis–Sabtu, 24–26 Des','Cuti bersama dan libur Natal. Baca bagianmu sendiri di halaman naskah.'],
+ ['Minggu–Selasa, 27–29 Des','Latihan malam hari: blok gerak adegan, lalu jalan penuh dengan proyektor dan speaker.'],
+ ['Rabu, 30 Des','Gladi resik malam di lapangan tenis dengan kain di posisi akhir dan cek suara bersama panitia.'],
+ ['Kamis, 31 Des','Pasang lampu dan kabel sebelum magrib, cek ulang setelah Isya, lalu tampil malam.',1]
 ];
 $('#dates').innerHTML=dates.map(x=>`<li class="${x[2]?'hot':''}"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
 

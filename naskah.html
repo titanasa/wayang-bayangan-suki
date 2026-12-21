@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naskah Bima Mengejar Target</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a100b;--panel:#24170f;--line:#4b3324;--ink:#f6ead7;--muted:#cdb79c;--kelir:#fff1d6;--glow:#f3b867;--shade:#170d08;--red:#d2412f;--gold:#d9a441;--blue:#4f86c6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,54px);padding-inline:max(5vw,16px)}
+.alt{background:var(--panel)}
+.wrap{max-width:1100px;margin-inline:auto}
+h1,h2{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:18px;margin:0 0 4px;font-weight:800}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--glow)}
+.when{color:var(--glow);font-weight:600;margin-top:10px}
+.lede{color:var(--muted);font-size:17px;max-width:64ch;margin-top:10px}
+.back{display:inline-block;margin-bottom:14px;font-size:14px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);scrollbar-width:none;position:sticky;top:0;z-index:5}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--glow);outline:none}
+.note{font-size:14px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-size:20px}
+.facts span{font-size:13px;color:var(--muted)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.who{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.who .tag{font-size:13px;font-weight:800;color:var(--shade);background:var(--gold);border-radius:999px;padding:1px 10px;align-self:flex-start}
+.who.crew .tag{background:var(--glow)}
+.who dl{margin:4px 0 0;font-size:15px}
+.who dt{font-size:13px;color:var(--muted);margin-top:6px}
+.who dd{margin:0}
+.name{margin-top:auto;padding-top:10px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line)}
+.code{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.fig{background:#130b07;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:14px}
+td:first-child{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
+button{font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--glow)}button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+button[aria-pressed=true]{background:var(--glow);color:var(--shade);border-color:var(--glow)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:4px 0 18px}
+.toggle input{width:20px;height:20px;accent-color:var(--glow)}
+.scene{margin-top:26px}
+.scene header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--red);padding-bottom:6px;margin-bottom:10px}
+.scene header h3{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;font-size:22px}
+.scene header span{color:var(--glow);font-weight:600;font-size:14px}
+.scene .gist{color:var(--muted);font-size:15px;margin-bottom:8px}
+.beat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 18px;padding:12px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+.beat .cues{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{font-size:13px;line-height:1.35;border-radius:8px;padding:3px 9px;font-weight:600}
+.chip.m{background:#3a2a1c;color:var(--glow)}
+.chip.k{background:#43201a;color:#ffb3a5}
+.chip.p{background:#2a3240;color:#bcd3f0}
+.say p{margin:0 0 6px;font-size:17px}
+.say b{color:var(--glow)}
+.say i{color:var(--muted);font-style:normal;font-size:14px}
+.moves{list-style:none;margin:0;padding:0;font-size:15px}
+.moves li{padding:3px 0 3px 10px;border-left:3px solid var(--line);margin-bottom:4px}
+.moves li b{display:block;font-size:13px;color:var(--muted)}
+.beat.cut .say::before{content:"[P] boleh dipotong";display:inline-block;font-size:12px;font-weight:800;color:var(--shade);background:var(--muted);border-radius:6px;padding:0 7px;margin-bottom:6px}
+body.short .beat.cut{display:none}
+body.focus .beat:not(.hit){opacity:.28}
+body.focus .moves li.hit{border-left-color:var(--glow);background:rgba(243,184,103,.09)}
+body.focus .moves li.hit b{color:var(--glow)}
+.list{columns:2;column-gap:28px;padding-left:20px;margin:0}
+.list li{break-inside:avoid;margin-bottom:8px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grp{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grp ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.grp li{margin-bottom:6px}
+.grp li small{color:var(--muted)}
+.dates{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.dates>li{display:grid;grid-template-columns:13em minmax(0,1fr);gap:14px;padding:10px 0 10px 16px;position:relative}
+.dates>li::before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dates>li.lat::before{background:var(--gold)}
+.dates>li.hot::before{background:var(--red)}
+.dates b{white-space:nowrap}
+.dates ul{margin:0;padding-left:18px}.dates ul li{margin-bottom:3px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:860px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.code,.groups{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.beat{grid-template-columns:minmax(0,1fr)}.moves{margin-top:6px}}
+@media(max-width:560px){.cast{grid-template-columns:minmax(0,1fr)}.list{columns:1}.dates>li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media print{
+ @page{size:A4;margin:12mm 11mm}
+ :root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#c9c9c9;--ink:#111;--muted:#555;--glow:#7a4a10;--shade:#fff}
+ html,body{background:#fff!important;color:#111}
+ body{font-size:10pt;line-height:1.4}
+ .nav,.tools,.toggle,.back,.noprint,footer{display:none!important}
+ .band{padding:0 0 6mm!important}
+ h1{font-size:24pt}h2{font-size:15pt;margin-bottom:6px;break-after:avoid}h3{font-size:11pt}
+ p{max-width:none}
+ .lede{font-size:10.5pt}
+ .facts{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px;gap:6px}
+ .facts div{padding:5px 8px}.facts b{font-size:12pt}.facts span{font-size:8.5pt}
+ .cast{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+ .who{padding:7px 9px;break-inside:avoid;background:#fff}
+ .who dl{font-size:9pt}.who dt{font-size:8pt;margin-top:2px}.name{padding-top:4px;font-size:9pt}
+ .who .tag{background:#e6e6e6;color:#111;font-size:8.5pt}
+ .code{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px}
+ .fig{background:#fff;break-inside:avoid}
+ table{font-size:9pt}th,td{padding:4px 6px}
+ .list{columns:2!important;font-size:9.5pt}.list li{margin-bottom:3px}
+ #naskah{break-before:page}
+ .scene{margin-top:10px}
+ .scene header{padding-bottom:3px;margin-bottom:4px;break-after:avoid}
+ .scene header h3{font-size:13pt}
+ .scene .gist{font-size:9pt;margin-bottom:2px}
+ .beat{break-inside:avoid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:0 12px;padding:6px 0;opacity:1!important}
+ .say p{font-size:11.5pt;margin-bottom:3px}
+ .moves{font-size:9pt;margin-top:0!important}.moves li{margin-bottom:2px;padding:1px 0 1px 7px}.moves li b{font-size:8pt}
+ .chip{border:1px solid #999;background:#fff!important;color:#111!important;font-size:8.5pt;padding:1px 6px}
+ .beat.cut .say::before{background:#ddd;color:#111}
+ #musik{break-before:page}
+ .groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ .grp{padding:8px 10px;break-inside:avoid;background:#fff}.grp ul{font-size:9pt}.grp li{margin-bottom:3px}
+ .dates>li{grid-template-columns:11em minmax(0,1fr)!important;gap:8px;padding:5px 0 5px 12px;font-size:9.5pt;break-inside:avoid}
+ a{color:#111;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <a class="back" href="./">← Kembali ke halaman penjelasan</a>
+  <h1>Bima Mengejar Target</h1>
+  <p class="when">Naskah wayang bayangan SUKI · Kamis malam, 31 Desember 2026</p>
+  <p class="lede">Malam 31 Desember, Prabu Kakapura menyuruh Bima mengejar target sebelum tutup buku. Bima mengejar Wajib Pajak Sakti yang selalu lenyap, lalu berhadapan dengan Buto Tunggakan yang makin besar setiap kali ada yang bilang "nanti saja". Ternyata yang menang bukan gada, tapi pelayanan.</p>
+  <div class="facts">
+   <div><b>± 8 menit</b><span>±7 menit kalau bagian [P] dipotong</span></div>
+   <div><b>6 adegan</b><span>bedhol kayon sampai tancep kayon</span></div>
+   <div><b>9 orang</b><span>1 dalang, 1 PIC musik, 7 wayang</span></div>
+   <div><b>4 latihan</b><span>27–30 Desember, malam hari</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Bagian halaman">
+ <a href="#pemain">Pemain</a><a href="#kode">Posisi dan ketukan</a><a href="#naskah">Naskah</a><a href="#musik">Musik</a><a href="#kebutuhan">Kebutuhan</a><a href="#latihan">Jadwal latihan</a>
+</nav>
+
+<section class="band" id="pemain">
+ <div class="wrap">
+  <h2>Pemain dan propertinya</h2>
+  <p>Wajah tidak terlihat, jadi tokoh dikenali dari bentuk badan dan properti kardus. Tulis nama pemeran di grup WA setelah peran dibagi. Petunjuk "cocok untuk" hanya saran.</p>
+  <div class="cast" id="cast"></div>
+ </div>
+</section>
+
+<section class="band alt" id="kode">
+ <div class="wrap">
+  <h2>Posisi dan kode ketukan</h2>
+  <div class="code">
+   <div>
+    <div class="fig" role="img" aria-label="Tampak atas area main: kain, posisi K, T, L, lampu, Sisi Merah dan Sisi Biru"><svg viewBox="0 0 520 300" id="zones"></svg></div>
+    <p class="note" style="margin-top:6px">Tampak atas area main. Titik K, T, dan L ditandai lakban putih di lantai. Pintu keluar-masuk ditandai lakban merah dan biru, jadi tidak ada lagi bingung "kiri menurut siapa".</p>
+   </div>
+   <div>
+    <div class="scroll"><table>
+     <thead><tr><th>Kode</th><th>Artinya</th></tr></thead>
+     <tbody>
+      <tr><td>K</td><td>Dekat kain, ±0,7 m dari kain. Bayangan seukuran badan dan paling tajam. Posisi bawaan.</td></tr>
+      <tr><td>T</td><td>Tengah, ±2,5 m dari kain. Bayangan sedikit lebih besar. Dipakai raja dan Bima.</td></tr>
+      <tr><td>L</td><td>Dekat lampu, ±4 m dari kain. Bayangan raksasa dan agak kabur. Jangan lebih dekat lagi ke lampu.</td></tr>
+      <tr><td>Sisi Merah / Sisi Biru</td><td>Dua pintu keluar-masuk di samping, di luar sorotan. Keluar dari sorotan berarti lenyap.</td></tr>
+      <tr><td>tok</td><td>Satu ketukan: mulai bergerak atau masuk.</td></tr>
+      <tr><td>tok-tok</td><td>Dua ketukan: berhenti dan diam di tempat.</td></tr>
+      <tr><td>tok-tok-tok</td><td>Tiga ketukan: ganti adegan, gunungan lewat.</td></tr>
+      <tr><td>trrrek</td><td>Ketukan cepat beruntun: kaget, atau tiap ayunan gada saat perang.</td></tr>
+     </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">Ketukan dibunyikan langsung oleh dalang memakai kotak kayu dan pemukul di dekat mikrofon, supaya tepat waktu. Musik dan efek bunyi lain tetap diputar PIC musik dari speaker.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:18px">Pegangan untuk wayang</h3>
+  <ul class="list">
+   <li>Badan selalu menyamping ke arah lawan bicara, kecuali kalau naskah bilang lain.</li>
+   <li>Gerak dibuat besar dan pelan. Gerak kecil tidak terbaca di bayangan.</li>
+   <li>Kalau dalang sedang menyuarakan tokohmu, gerakkan tangan atau kepala sedikit supaya penonton tahu siapa yang bicara.</li>
+   <li>Jangan menatap lampu. Lihat lakban di lantai.</li>
+   <li>Pindah dari Sisi Biru ke Sisi Merah selalu lewat belakang lampu, tidak pernah lewat depan lampu.</li>
+   <li>Pakai sandal atau sepatu, jangan kaus kaki saja. Lantai lapangan licin dan keras.</li>
+   <li>Properti yang ada tulisannya dipegang dengan muka tulisan menghadap kain. Dari belakang memang terlihat terbalik, tapi di bayangan terbaca benar.</li>
+   <li>Kalau lupa gerak, diam saja dan dengarkan dalang. Dalang akan menyebut gerakannya.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="naskah">
+ <div class="wrap">
+  <h2>Naskah</h2>
+  <p>Kiri: yang diucapkan dalang. Kanan: gerak tiap wayang. Pilih tokohmu untuk menyorot bagianmu sendiri.</p>
+  <div class="tools" role="group" aria-label="Sorot bagian" id="filter"></div>
+  <label class="toggle"><input type="checkbox" id="short"> Versi pendek ±7 menit: sembunyikan bagian bertanda [P]</label>
+  <div id="script"></div>
+  <p class="note" style="margin-top:16px">Kalimat dalang boleh diubah sesuai gaya dalangnya sendiri, asal urutan isyarat untuk wayang tetap sama. Nama tokoh di naskah ini semuanya rekaan atau tokoh wayang. Jangan ditambah nama pegawai sungguhan.</p>
+ </div>
+</section>
+
+<section class="band alt" id="musik">
+ <div class="wrap">
+  <h2>Daftar putar PIC musik</h2>
+  <p>Unduh semua berkas dulu dan putar tanpa internet. Susun urut M1 sampai M8 dalam satu folder. Laptop atau HP masuk mode pesawat supaya tidak ada notifikasi yang ikut berbunyi. Semua lagu diputar dari rekaman resmi penyanyinya. Jangan menyanyikan atau menampilkan liriknya.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Kode</th><th>Isi</th><th>Dipakai di</th></tr></thead>
+   <tbody id="playlist"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="kebutuhan">
+ <div class="wrap">
+  <h2>Daftar kebutuhan</h2>
+  <p>Perkiraan biaya belanja ±Rp350–500 ribu: kain, bambu, tali, dan lakban. Proyektor, speaker, mikrofon, dan kabel roll pinjam dari kantor atau panitia.</p>
+  <div class="groups" id="needs"></div>
+ </div>
+</section>
+
+<section class="band alt" id="latihan">
+ <div class="wrap">
+  <h2>Jadwal menuju 31 Desember</h2>
+  <p class="note">Latihan dimulai Minggu, 27 Des. Kamis 24 Des cuti bersama dan Jumat 25 Des libur Natal, jadi persiapan dikejar Senin sampai Rabu.</p>
+  <ul class="dates" id="dates"></ul>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap"><p class="note">Disusun untuk tim SUKI, 21 Desember 2026. Mau dicetak untuk dalang? Pakai menu cetak di peramban; tampilannya otomatis terang dan semua bagian ikut tercetak.</p></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const A={
+ R:{t:'Prabu Kakapura',n:'Pemeran 1',fit:'Postur tegap, gaya berjalan berwibawa.',prop:'Mahkota kardus, gulungan surat tugas.',extra:'Membawa gunungan menyeberang saat pindah adegan (dua kali).'},
+ B:{t:'Bima',n:'Pemeran 2',fit:'Yang paling tinggi atau paling besar.',prop:'Gada kardus ±80 cm, gelung rambut kardus di belakang kepala, amplop besar (diterima di akhir).',extra:'Pantang berlutut. Ini lelucon yang diulang tiga kali.'},
+ S:{t:'Semar',n:'Pemeran 3',fit:'Yang tenang dan berwibawa. Perut boleh diganjal bantal.',prop:'Kuncung kardus di dahi, bantal di perut.',extra:'Pose khas: tangan kanan menunjuk ke depan, tangan kiri di belakang punggung.'},
+ G:{t:'Gareng',n:'Pemeran 4',fit:'Siapa saja yang ekspresif.',prop:'Kalkulator raksasa dari kardus, lubang tombolnya dipotong.',extra:'Tukang hitung di antara punakawan.'},
+ P:{t:'Petruk',n:'Pemeran 5',fit:'Tinggi dan kurus.',prop:'Hidung panjang kardus (diikat karet), jam dinding kardus, panah TARGET.',extra:'Paling banyak memegang properti, jadi siapkan urutannya di tempat tunggu.'},
+ Bg:{t:'Bagong',n:'Pemeran 6',fit:'Yang paling berani berlebihan. Perut diganjal bantal.',prop:'Bantal di perut.',extra:'Punya momen jadi "raksasa palsu" di posisi L.'},
+ W:{t:'Wajib Pajak Sakti / Buto Tunggakan',n:'Pemeran 7',fit:'Yang paling lincah, karena paling sering keluar-masuk.',prop:'Topi lebar (digantung tali di punggung saat jadi Buto), tanduk dan taring kardus di bando, amplop besar.',extra:'Juga membawa gunungan di awal dan di akhir.'}
+};
+const GROUP={pun:['S','G','P','Bg'],all:['R','B','S','G','P','Bg','W']};
+const label=k=>k==='pun'?'Punakawan (Semar, Gareng, Petruk, Bagong)':k==='all'?'Semua wayang':A[k].t;
+
+$('#cast').innerHTML=
+ `<div class="who crew"><span class="tag">Dalang</span><h3>Ki Dalang SUKI</h3><dl><dt>Tugas</dt><dd>Bercerita, menyuarakan semua tokoh, membunyikan ketukan, dan memimpin tempo.</dd><dt>Cocok untuk</dt><dd>Yang paling lucu, suaranya jelas, dan tidak gugup di depan pimpinan.</dd><dt>Bawaan</dt><dd>Mikrofon wireless, kotak kayu dan pemukul, naskah cetak huruf besar.</dd></dl><p class="name">Pemeran: ____________</p></div>`+
+ `<div class="who crew"><span class="tag">PIC musik</span><h3>Penjaga speaker</h3><dl><dt>Tugas</dt><dd>Memutar M1–M8 dan efek bunyi sesuai naskah, lalu menyalakan dan mematikan proyektor.</dd><dt>Cocok untuk</dt><dd>Yang teliti dan tenang.</dd><dt>Bawaan</dt><dd>Laptop atau HP berisi daftar putar, naskah, senter kecil yang diarahkan ke bawah.</dd></dl><p class="name">Pemeran: ____________</p></div>`+
+ Object.entries(A).map(([k,a])=>`<div class="who"><span class="tag">${a.n}</span><h3>${esc(a.t)}</h3><dl><dt>Cocok untuk</dt><dd>${esc(a.fit)}</dd><dt>Properti</dt><dd>${esc(a.prop)}</dd><dt>Catatan</dt><dd>${esc(a.extra)}</dd></dl><p class="name">Pemeran: ____________</p></div>`).join('');
+
+// zones diagram
+(()=>{const s=$('#zones');let g='';
+ g+=`<rect width="520" height="300" fill="#2f5d8a"/>`;
+ g+=`<polygon points="470,150 70,40 70,260" fill="#f3b867" opacity=".22"/>`;
+ g+=`<rect x="58" y="34" width="12" height="232" fill="#fff1d6"/>`;
+ g+=`<text x="40" y="150" fill="#f6ead7" font-size="14" text-anchor="middle" transform="rotate(-90 40 150)">KAIN · penonton di sisi ini</text>`;
+ const z=[[105,'K','0,7 m'],[220,'T','2,5 m'],[330,'L','4 m']];
+ for(const [x,c,d] of z){g+=`<line x1="${x}" y1="70" x2="${x}" y2="230" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/><circle cx="${x}" cy="150" r="17" fill="#d9a441"/><text x="${x}" y="156" text-anchor="middle" font-weight="800" font-size="17" fill="#170d08">${c}</text><text x="${x}" y="252" text-anchor="middle" font-size="13" fill="#f6ead7">${d}</text>`}
+ g+=`<circle cx="470" cy="150" r="14" fill="#fff1d6"/><text x="470" y="185" text-anchor="middle" font-size="13" fill="#f6ead7">lampu</text><text x="470" y="200" text-anchor="middle" font-size="13" fill="#f6ead7">6 m</text>`;
+ g+=`<rect x="160" y="6" width="200" height="22" rx="6" fill="#d2412f"/><text x="260" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">SISI MERAH</text>`;
+ g+=`<rect x="160" y="272" width="200" height="22" rx="6" fill="#4f86c6"/><text x="260" y="288" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">SISI BIRU</text>`;
+ g+=`<path d="M400 40 Q500 40 500 150 Q500 260 400 260" fill="none" stroke="#cdb79c" stroke-width="2" stroke-dasharray="5 5"/><text x="496" y="118" font-size="12" fill="#cdb79c" text-anchor="end">jalur</text><text x="496" y="132" font-size="12" fill="#cdb79c" text-anchor="end">belakang</text>`;
+ s.innerHTML=g;})();
+
+// SCRIPT DATA: d=[[speaker,note,text]], g=[[who,text]], m=music, k=knock, p=position note, cut=optional
+const S=[
+ {n:'1',t:'Bedhol kayon',time:'0:00–1:00',gist:'Gunungan dicabut, dalang menyapa penonton dan membuka lakon.',b:[
+  {m:'M1 gamelan pembuka, keras. Proyektor dinyalakan.',g:[['W','Pegang gunungan tegak di tengah, posisi K. Goyangkan pelan ke kiri dan kanan tiga kali mengikuti musik.']]},
+  {m:'M1 dikecilkan, tetap jalan pelan di bawah suara dalang.',d:[['Dalang','','Sugeng dalu! Selamat malam, Bapak Ibu keluarga besar 832! Malam ini malam terakhir tahun 2026. Tutup buku, tutup tahun... semoga tidak ada yang tutup mata karena kekenyangan.']],g:[['W','Gunungan diam.']]},
+  {d:[['Dalang','','Perkenalkan, saya Ki Dalang SUKI. Wayang malam ini istimewa. Tidak dibuat dari kulit kerbau, tapi dari pegawai asli, lengkap dengan perut hasil masak-masak tadi sore.']],g:[['W','Gunungan tetap diam.']]},
+  {k:'tok-tok-tok',m:'M1 naik sebentar, lalu ganti ke M2 gamelan pelan.',d:[['Dalang','','Lakon malam ini: Bima Mengejar Target!']],g:[['W','Pada ketukan ketiga, cabut gunungan dan bawa keluar pelan ke Sisi Biru. Taruh gunungan di Sisi Biru, lalu bersiap jadi Wajib Pajak (pakai topi).']]}
+ ]},
+ {n:'2',t:'Jejer di negeri Amarta Pratama',time:'1:00–2:30',gist:'Raja memberi tugas. Bima menerima tanpa berlutut.',b:[
+  {k:'tok',d:[['Dalang','','Alkisah, di negeri Amarta Pratama, negeri yang gemah ripah loh jinawi, wajib pajaknya banyak, parkirannya sedikit, bertakhtalah raja yang bijaksana: Prabu Kakapura!']],g:[['R','Masuk dari Sisi Biru dengan mahkota, langkah besar dan pelan. Berhenti di posisi T, badan menyamping menghadap Sisi Merah.'],['pun','Masuk berderet dari Sisi Merah sambil membungkuk, lalu berlutut berjajar di posisi K.']]},
+  {d:[['Dalang','','Para abdi menghadap. Semua berlutut... kecuali satu. Itulah Raden Bima. Bima memang pantang berlutut. Bukan sombong, Bapak Ibu. Lututnya belum dikirim penyedia. Sudah dicek tiga kali, statusnya masih "dalam proses".']],g:[['B','Masuk terakhir dari Sisi Merah membawa gada, dada dibusungkan. Berdiri tegak di posisi T menghadap Raja. Tidak berlutut.']]},
+  {d:[['Prabu Kakapura','suara berat','Bima! Hari ini tanggal tiga puluh satu. Jam dua belas malam tutup buku. Target negeri tinggal sedikit lagi. Kejar sampai dapat!']],g:[['R','Menunjuk Bima dengan tangan lurus, lalu menunjuk jam yang diangkat Petruk.'],['P','Angkat jam kardus tinggi-tinggi saat Raja menunjuk, lalu turunkan lagi.']]},
+  {d:[['Bima','suara pendek dan tegas','Siap, Prabu. Bima berangkat.'],['Dalang','','Bima itu orangnya lurus. Ngomongnya pendek, jalannya lurus, makannya juga lurus... lurus ke prasmanan.']],g:[['B','Mengangguk satu kali, tegas.']]},
+  {k:'tok-tok-tok',m:'M2 berhenti. Efek "wuuush" saat gunungan lewat.',g:[['R','Serahkan gulungan surat tugas ke Bima, lalu keluar ke Sisi Biru. Ambil gunungan, lalu bawa menyeberang lewat posisi L ke Sisi Merah. Bayangannya akan menutup seluruh kain seperti tirai.'],['B','Terima gulungan, angkat sebentar, berbalik, lalu berjalan cepat keluar ke Sisi Merah.'],['pun','Bangun tergopoh-gopoh, menyusul Bima keluar ke Sisi Merah sebelum gunungan lewat.']]}
+ ]},
+ {n:'3',t:'Mengejar Wajib Pajak Sakti',time:'2:30–4:00',gist:'Setiap didekati, Wajib Pajak Sakti melangkah keluar sorotan dan lenyap.',b:[
+  {k:'tok',m:'M3 "Axel F", volume sedang.',d:[['Dalang','','Berangkatlah Bima bersama empat punakawan, menyusuri kampung, mengetuk pintu wajib pajak satu per satu.']],g:[['B','Masuk dari Sisi Merah, jalan di tempat menyamping di posisi T, menghadap Sisi Biru.'],['pun','Masuk di belakang Bima, ikut jalan di tempat berderet di posisi K.']]},
+  {k:'tok, tok, tok (pelan, bunyi pintu)',m:'M3 dikecilkan.',d:[['Dalang','','Rumah pertama. Tok, tok, tok! Kulonuwun!']],g:[['B','Berhenti, mengetuk udara tiga kali bersamaan dengan ketukan dalang.'],['pun','Berhenti, ikut menunggu.']]},
+  {d:[['Wajib Pajak','suara licin','Oh, pajak? Sudah saya bayar, Den... di dalam mimpi. Bukti setornya juga ketinggalan di mimpi.']],g:[['W','Muncul dari Sisi Biru memakai topi lebar, berdiri di posisi K di depan Bima. Gaya santai, tangan di pinggang.']]},
+  {m:'Efek "wuuush".',d:[['Dalang','','Lho, hilang! Inilah Wajib Pajak Sakti. Ilmunya ajian Seribu Alasan. Bima celingak-celinguk. Ke kanan, tidak ada. Ke kiri, tidak ada. Di bawah karpet? Kita tidak punya karpet.']],g:[['B','Melangkah mendekat satu langkah. Lalu menoleh ke kanan dan ke kiri, membungkuk mencari di lantai.'],['W','Saat Bima mendekat, melangkah cepat ke samping keluar sorotan, ke Sisi Biru. Lalu jalan lewat belakang lampu ke Sisi Merah.']]},
+  {k:'trrrek',d:[['Wajib Pajak','','Saya mau bayar, Den. Tapi kata tetangga saya, pajak itu urusan tetangganya tetangga.']],g:[['W','Muncul dari Sisi Merah, berdiri di posisi K di belakang punakawan.'],['pun','Kaget saat bunyi trrrek: badan tersentak ke belakang, tangan terangkat.']]},
+  {m:'Efek "wuuush".',g:[['B','Berbalik, mengangkat gada tinggi.'],['W','Lenyap lagi: melangkah keluar ke Sisi Merah.']]},
+  {cut:1,m:'Efek "wuuush".',d:[['Wajib Pajak','','Besok saja ya, Den. Besok kan tahun baru. Tahun baru, semangat baru... tunggakannya yang lama.']],g:[['W','Muncul lagi sebentar dari Sisi Merah, melambaikan tangan, lalu lenyap lagi ke Sisi Merah.'],['B','Menunjuk Wajib Pajak, tapi terlambat.']]},
+  {m:'M3 berhenti.',d:[['Dalang','','Berkali-kali dikejar, berkali-kali hilang. Bima ngos-ngosan. Punakawan ikut ngos-ngosan, padahal dari tadi cuma jalan di belakang.']],g:[['B','Napas terengah: bahu naik-turun besar, lalu turun berlutut satu kaki.'],['pun','Ikut terengah, bahu naik-turun.']]},
+  {k:'tok-tok',d:[['Dalang','','Lho, Bima berlutut! Bukan menyembah, Bapak Ibu. Ini namanya kram.']],g:[['B','Memegang betis, bangun pelan, lalu berjalan terpincang-pincang keluar ke Sisi Merah.'],['pun','Diam di posisi K.'],['W','Di luar sorotan: jalan lewat belakang lampu ke Sisi Biru. Pasang tanduk dan taring, gantung topi di punggung.']]}
+ ]},
+ {n:'4',t:'Goro-goro',time:'4:00–5:45',gist:'Bima beristirahat, punakawan bercanda, dan Semar memberi kunci ceritanya.',b:[
+  {m:'M4 gamelan goro-goro ramai ±5 detik, lalu dikecilkan.',d:[['Dalang','','Kalau bendaranya capek, giliran abdinya bicara. Inilah goro-goro!']],g:[['S','Maju ke posisi T. Pose khas Semar: tangan kanan menunjuk ke depan, tangan kiri di belakang punggung, badan sedikit membungkuk.'],['G','Duduk bersila di posisi K menghadap Semar.'],['P','Duduk bersila di posisi K menghadap Semar.'],['Bg','Duduk bersila di posisi K menghadap Semar.']]},
+  {d:[['Petruk','suara cempreng','Romo, Romo... target kok dikejar terus, to? Kaki saya cuma dua, Romo. Yang banyak itu lemburnya.']],g:[['P','Berdiri, menunjuk kakinya sendiri, lalu menghitung dengan jari sampai jarinya habis.']]},
+  {cut:1,d:[['Gareng','','Sudah saya hitung, Romo. Kalau kita lari terus sampai jam dua belas, yang tercapai capeknya. Targetnya belum.']],g:[['G','Berdiri, mengangkat kalkulator raksasa, pura-pura menekan tombol, lalu menggeleng.']]},
+  {d:[['Bagong','','Sudah, biar aku saja yang jadi Bima! Lihat, aku sudah besar!']],g:[['Bg','Berdiri, berjalan pelan ke posisi L sambil membusungkan dada dan membuka tangan lebar. Bayangannya membesar.']]},
+  {d:[['Dalang','','Bagong merasa gagah. Padahal yang besar cuma bayangannya. Orangnya tetap Bagong, perutnya juga tetap.']],g:[['P','Menghampiri Bagong, menepuk pundaknya.'],['Bg','Kaget, lalu berjalan mundur lagi ke posisi K. Bayangannya mengecil.']]},
+  {cut:1,m:'M5 cuplikan "Hati yang Luka" 10–15 detik, lalu dihentikan mendadak.',d:[['Dalang','','Bagong patah hati. Bukan karena ditinggal kekasih... tapi karena ditinggal bayangannya sendiri.']],g:[['Bg','Memegang dada dengan dramatis, kepala menengadah, lalu turun berlutut pelan. Jangan menjatuhkan diri.']]},
+  {d:[['Semar','suara serak dan pelan','Mbegegeg, ugeg-ugeg... Wis, wis, anak-anakku. Dengar Romo. Wajib pajak itu bukan maling yang harus dikejar. Mereka itu mitra. Kalau dikejar, ya lari. Kalau dilayani dengan ramah dan dijelaskan baik-baik, mereka datang sendiri.']],g:[['S','Menggerakkan tangan pelan, menunjuk anak-anaknya satu per satu.']]},
+  {d:[['Petruk','','Jadi senjatanya apa, Romo? Gada?'],['Semar','','Senjatanya senyum, salam, sapa. Ditambah penjelasan yang gampang dimengerti.'],['Dalang','','Para punakawan mengangguk-angguk. Mengerti atau tidak, yang penting mengangguk dulu. Namanya juga rapat.']],g:[['G','Mengangguk besar dan lama, bersamaan dengan Petruk dan Bagong, sampai berlebihan.'],['P','Mengangguk besar dan lama, bersamaan.'],['Bg','Mengangguk besar dan lama, bersamaan.']]},
+  {k:'tok-tok-tok',m:'M4 berhenti. Efek "wuuush" saat gunungan lewat.',g:[['R','Bawa gunungan dari Sisi Merah menyeberang lewat posisi L ke Sisi Biru. Taruh gunungan di Sisi Biru dan bersiap masuk lagi di adegan 6.'],['pun','Diam di posisi K selama gunungan lewat. Semar kembali duduk di K.']]}
+ ]},
+ {n:'5',t:'Perang melawan Buto Tunggakan',time:'5:45–7:15',gist:'Raksasa membesar setiap kali ada yang bilang "nanti saja". Gada tidak mempan, pelayanan yang mempan.',b:[
+  {k:'trrrek',m:'Efek geledek, lalu M6 gamelan perang.',d:[['Dalang','','Tiba-tiba bumi bergetar! Muncullah raksasa: Buto Tunggakan!']],g:[['W','Masuk dari Sisi Biru memakai tanduk dan taring, tangan dibuka lebar seperti mau menerkam. Berhenti di posisi T.'],['pun','Kaget, lalu mundur berkerumun ke arah Sisi Merah, tetap di posisi K.']]},
+  {d:[['Buto Tunggakan','suara besar','Hua-ha-ha! Setiap kali ada yang bilang "nanti saja", aku tambah besar!'],['Bagong','','Waduh... nanti saja deh, Mas Buto...']],g:[['W','Satu langkah ke arah lampu, ke antara T dan L. Bayangannya membesar.'],['Bg','Menunjuk Buto sambil gemetar.']]},
+  {cut:1,d:[['Petruk','','Iya, nanti saja...'],['Dalang','','Hush! Jangan bilang "nanti" lagi!']],g:[['W','Satu langkah lagi ke posisi L. Sekarang raksasa sekali.'],['G','Menutup mulut Petruk dengan tangan.']]},
+  {m:'M7 "Eye of the Tiger", mulai dari intro.',d:[['Dalang','','Tapi tenang! Bima sudah sembuh dari kramnya. Gada Rujakpolo diangkat tinggi!']],g:[['B','Masuk dari Sisi Merah membawa gada, berdiri gagah di posisi K menghadap Buto.']]},
+  {k:'trrrek setiap ayunan',d:[['Dalang','','Pukulan pertama... meleset. Pukulan kedua... meleset juga. Buto Tunggakan memang tidak bisa dipukul. Makin dipukul, makin ngamuk.']],g:[['B','Gerak lambat: ayunkan gada ke arah Buto pelan sekali, dua kali. Jaga jarak, tidak menyentuh siapa pun.'],['W','Gerak lambat: condong menghindar setiap ayunan.']]},
+  {m:'M7 dikecilkan, lalu berhenti.',d:[['Semar','','Ngger, taruh gadamu. Ingat pesan Romo.']],g:[['S','Berjalan ke Bima, menepuk pundaknya, menunjuk gada, lalu menunjuk ke lantai.']]},
+  {d:[['Dalang','','Dan Bima yang pantang berlutut itu... membungkuk. Tersenyum. Salam. Sapa.'],['Bima','','Mari, Pak, kami bantu jelaskan. Tidak usah takut, kita urus sama-sama.']],g:[['B','Meletakkan gada pelan di lantai. Mengulurkan tangan kanan ke arah Buto sambil membungkuk sedikit.']]},
+  {m:'Efek balon kempes atau peluit turun.',d:[['Dalang','','Lho, lho! Buto Tunggakan makin kecil... makin kecil... dan ternyata dia si Wajib Pajak Sakti tadi! Raksasanya cuma tunggakan yang membesar karena didiamkan.']],g:[['W','Pelan-pelan mundur ke posisi K sampai seukuran Bima. Lepas tanduk, pakai lagi topi lebar.']]},
+  {d:[['Wajib Pajak','','Maaf, Den. Saya kabur karena takut. Ternyata dilayani begini, saya malah lega. Saya setor sekarang!']],g:[['W','Menyerahkan amplop besar ke Bima, lalu bersalaman dengan tangan diayun naik-turun besar.'],['B','Menerima amplop dan mengangkatnya tinggi.']]}
+ ]},
+ {n:'6',t:'Tancep kayon',time:'7:15–8:15',gist:'Target tercapai, hitung mundur bersama penonton, gunungan ditancapkan.',b:[
+  {k:'tok',m:'M8 "The Final Countdown", mulai dari intro.',d:[['Dalang','','Jam di negeri Amarta Pratama menunjukkan pukul sebelas lima puluh sembilan. Bima datang tepat waktu. Target negeri... TERCAPAI!']],g:[['R','Masuk dari Sisi Biru, berdiri di posisi T di tengah.'],['P','Berdiri, mengangkat panah TARGET yang mengarah ke atas di posisi K.'],['all','Semua berdiri berjajar menyamping menghadap Raja.']]},
+  {d:[['Prabu Kakapura','','Bagus, Bima! Ternyata target itu tidak dikejar pakai gada, tapi dijemput dengan pelayanan.']],g:[['R','Menepuk pundak Bima.']]},
+  {m:'Pada hitungan "satu": efek kembang api. M8 tetap jalan.',d:[['Dalang','','Ayo, Bapak Ibu, kita hitung bareng! Lima... empat... tiga... dua... satu!']],g:[['all','Pada hitungan "satu", semua mengangkat kedua tangan tinggi-tinggi bersamaan, lalu diam.']]},
+  {k:'tok-tok',m:'M8 dikecilkan, ganti ke M1 gamelan penutup.',d:[['Dalang','pantun penutup','Dari Kilo Lima melihat senja, / perahu pulang membawa ikan; / tahun berganti, tetap bekerja, / target dijemput dengan pelayanan.']],g:[['R','Keluar ke Sisi Biru (lenyap).'],['B','Keluar ke Sisi Merah (lenyap).'],['pun','Keluar ke Sisi Merah (lenyap).'],['W','Keluar ke Sisi Biru, ambil gunungan, lalu bawa ke tengah posisi K dan berdiri tegak memegangnya (tancep kayon).']]},
+  {k:'tok-tok-tok',m:'M1 naik, lalu proyektor dimatikan. Musik pelan-pelan hilang.',d:[['Dalang','','Selamat Tahun Baru 2027! Lakon selesai, wayang pamit, dalang juga pamit... mau cari sisa makanan. Tancep kayon!']],g:[['W','Gunungan diam sampai lampu mati.']]},
+  {m:'Lampu area acara dan lampu tumblr dinyalakan lagi.',d:[['Dalang','','Inilah para wayang kita malam ini: tim SUKI!']],g:[['all','Setelah terang, semua keluar ke depan kain, berdiri berjajar, lalu membungkuk bersama ke penonton.']]}
+ ]}
+];
+
+const P=[
+ ['M1','Gamelan pembuka dan penutup. Rekaman gending Jawa, misalnya "Ayak-ayakan" atau "Ladrang Wilujeng".','Adegan 1 dan akhir adegan 6'],
+ ['M2','Gamelan pelan untuk jejer. Boleh berkas yang sama dengan M1, volumenya diturunkan.','Adegan 2'],
+ ['M3','"Axel F", Harold Faltermeyer (1984). Instrumental.','Adegan 3, kejar-kejaran'],
+ ['M4','Rekaman gamelan goro-goro yang ramai.','Awal adegan 4'],
+ ['M5','"Hati yang Luka", Betharia Sonata (1988). Cuplikan 10–15 detik saja. [P]','Adegan 4, Bagong patah hati'],
+ ['M6','Gamelan perang (sampak) dari rekaman wayang kulit.','Awal adegan 5'],
+ ['M7','"Eye of the Tiger", Survivor (1982).','Adegan 5, Bima masuk'],
+ ['M8','"The Final Countdown", Europe (1986).','Adegan 6, target tercapai'],
+ ['Efek','"Wuuush" (gunungan lewat dan Wajib Pajak lenyap), geledek, balon kempes atau peluit turun, kembang api.','Lihat tanda di naskah']
+];
+$('#playlist').innerHTML=P.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+const N=[
+ ['Kain dan rangka',[
+  ['Kain putih tipis ±6 × 3 m','Kain blacu atau katun putih tipis. Kain lebar 1,5 m perlu ±12 m, dua lembar disambung memanjang. Tes dulu: cahaya proyektor harus tembus rata. ±Rp200–300 rb.'],
+  ['Rangka bambu atau pipa','Dua tiang ±4 m, palang atas dan bawah ±6,5 m, tali tambang. Lantai tidak bisa ditancap, jadi kaki tiang diberi pemberat seperti karung pasir atau ember cor. ±Rp100–150 rb.'],
+  ['Penjepit besar dan tali','Untuk menarik kain kencang ke rangka dan mengikat bagian bawah supaya tidak berkibar.'],
+  ['Lakban putih, merah, biru','Putih untuk titik K, T, L. Merah dan biru untuk Sisi Merah dan Sisi Biru. ±Rp50 rb.']]],
+ ['Cahaya dan suara',[
+  ['Proyektor kantor','Menampilkan layar putih penuh, dari laptop atau HP yang berbeda dengan pemutar musik. Diletakkan di meja setinggi pinggang ±6 m di belakang kain.'],
+  ['Mikrofon wireless untuk dalang','Pinjam dari sound system acara. Siapkan baterai cadangan.'],
+  ['Speaker acara dan kabel ke laptop PIC musik','Suara harus terdengar juga di belakang kain, karena wayang bergerak mengikuti dalang.'],
+  ['Kotak kayu dan pemukul','Untuk ketukan dalang. Bisa kotak bekas atau papan, dipukul potongan kayu.'],
+  ['Dua kabel roll dan lakban hitam','Satu untuk proyektor, satu untuk sound. Semua kabel ditempel ke lantai.'],
+  ['Senter kecil untuk PIC musik dan dalang','Selalu diarahkan ke bawah. Jangan ada cahaya ke arah kain dari sisi penonton.']]],
+ ['Properti kardus (dibuat Rabu, 23 Des)',[
+  ['Gunungan ±1,2 m dengan gagang','Properti terbesar. Bentuk daun waru meruncing ke atas.'],
+  ['Mahkota Raja dan gulungan surat tugas','Gulungan cukup dari kertas manila.'],
+  ['Gada Bima ±80 cm dan gelung rambut','Gelung berupa lingkaran kardus yang diikat di belakang kepala.'],
+  ['Kuncung Semar dan hidung panjang Petruk','Diikat karet atau bando.'],
+  ['Kalkulator raksasa Gareng','Lubang tombol dipotong supaya kelihatan di bayangan.'],
+  ['Jam dinding kardus','Lingkaran dengan jarum menunjuk hampir jam 12. Bagian kosongnya dipotong.'],
+  ['Topi lebar, tanduk, dan taring','Tanduk dan taring di bando supaya cepat dilepas. Topi digantung tali di punggung.'],
+  ['Amplop besar dan panah TARGET','Huruf TARGET dipotong tembus. Panah dipegang dengan muka tulisan menghadap kain.'],
+  ['Bantal untuk perut Semar dan Bagong','Diikat dengan selendang atau sabuk.'],
+  ['Alat','Kardus bekas, cutter, gunting, lem tembak, lakban, karet, tali, dan dua bando.']]],
+ ['Koordinasi dengan panitia',[
+  ['Slot dan urutan tampil','Naskah ±8 menit. Kalau slotnya kurang, pakai versi pendek ±7 menit.'],
+  ['Kain terpasang sejak sore','Kain sekaligus bisa jadi layar video jam 18.30 dan latar panggung.'],
+  ['Gelap saat SUKI tampil','Tentukan siapa yang mematikan lampu tiang lapangan, lampu gedung, dan lampu tumblr (kabel roll bersaklar), lalu menyalakannya lagi setelah tampil.'],
+  ['Mikrofon dan cek suara','Cek suara bersama saat gladi Rabu, 30 Des.'],
+  ['Rencana hujan','Siapkan terpal di atas rangka, atau pindah ke tempat beratap yang bisa digelapkan.']]]
+];
+$('#needs').innerHTML=N.map(g=>`<div class="grp"><h3>${esc(g[0])}</h3><ul>${g[1].map(i=>`<li><b>${esc(i[0])}</b><br><small>${esc(i[1])}</small></li>`).join('')}</ul></div>`).join('');
+
+const D=[
+ ['Senin, 21 Des','',['Bagikan halaman naskah ini ke grup WA.','Tanyakan ke panitia: durasi slot, urutan tampil, kain boleh terpasang sejak sore, dan siapa yang memegang saklar lampu.']],
+ ['Selasa, 22 Des','',['Peran dibagi, dalang dan PIC musik ditetapkan.','Dalang mulai membaca naskah keras-keras dan mencoba suara tiap tokoh.','PIC musik mengunduh M1–M8 dan efek bunyi.','Beli kain, bambu, tali, dan lakban. Kumpulkan kardus bekas.']],
+ ['Rabu, 23 Des','',['Sore: buat semua properti kardus bareng-bareng (±2 jam).','Malam (pilihan): uji properti dengan proyektor ke tembok putih di ruangan gelap. Cek apakah hidung Petruk, tanduk, dan huruf TARGET terbaca.']],
+ ['Kamis–Sabtu, 24–26 Des','',['Cuti bersama dan libur Natal. Tidak ada latihan.','Wayang cukup membaca bagian masing-masing di halaman ini. Pakai tombol sorot tokoh.','Dalang menghafal urutan cerita, tidak perlu hafal kata per kata.']],
+ ['Minggu, 27 Des','lat',['Latihan 1, malam ±19.30–21.00, di lapangan tenis atau tempat lain yang gelap.','Pasang kain sementara, tempel lakban K, T, L, dan dua sisi.','Baca naskah bersama 15 menit, lalu blok gerak adegan 1–3.']],
+ ['Senin, 28 Des','lat',['Latihan 2, malam setelah jam kantor.','Blok gerak adegan 4–6.','Jalan penuh pertama dengan musik dari HP, catat durasinya.']],
+ ['Selasa, 29 Des','lat',['Latihan 3 memakai proyektor dan speaker sungguhan.','Jalan penuh dua kali. Kalau lebih dari 8 menit, potong bagian [P].','Perbaiki bagian yang bayangannya belum terbaca.']],
+ ['Rabu, 30 Des','lat',['Gladi resik malam di lapangan tenis. Kain dan rangka dipasang di posisi akhir (garis servis belakang).','Cek suara dengan panitia, cek gelap, dan latih masuk dari jalan L-way ke balik kain.','Properti disimpan di satu kardus besar berlabel SUKI.']],
+ ['Kamis, 31 Des','hot',['Siang: cek ikatan rangka dan kain.','Sebelum magrib: posisikan proyektor dan tempel kabel.','Setelah Isya: cek proyektor dan mikrofon sekali lagi.','20.30: semua wayang siap di tempat tunggu dengan properti. Tampil, lalu nyalakan lagi lampu.']]
+];
+$('#dates').innerHTML=D.map(x=>`<li class="${x[1]}"><b>${x[0]}</b><div><ul>${x[2].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div></li>`).join('');
+
+// render script
+const keysOf=w=>GROUP[w]||[w];
+$('#script').innerHTML=S.map(sc=>`<section class="scene"><header><h3>Adegan ${sc.n}: ${esc(sc.t)}</h3><span>${sc.time}</span></header><p class="gist">${esc(sc.gist)}</p>${sc.b.map(b=>{
+ const who=new Set();(b.g||[]).forEach(([w])=>keysOf(w).forEach(k=>who.add(k)));if(b.d)who.add('D');if(b.m||b.k)who.add('M');if(b.k)who.add('D');
+ const cues=(b.k?`<span class="chip k">Ketukan: ${esc(b.k)}</span>`:'')+(b.m?`<span class="chip m">Musik: ${esc(b.m)}</span>`:'');
+ const say=(b.d||[]).map(([s,n,t])=>`<p><b>${esc(s)}</b>${n?` <i>(${esc(n)})</i>`:''}: ${esc(t).replace(/ \/ /g,'<br>')}</p>`).join('')||'<p><i>(tanpa ucapan dalang)</i></p>';
+ const mv=(b.g||[]).map(([w,t])=>`<li data-w="${keysOf(w).join(' ')}"><b>${esc(label(w))}</b>${esc(t)}</li>`).join('');
+ return `<article class="beat${b.cut?' cut':''}" data-who="${[...who].join(' ')}">${cues?`<div class="cues">${cues}</div>`:''}<div class="say">${say}</div><ul class="moves">${mv}</ul></article>`}).join('')}</section>`).join('');
+
+const F=[['','Semua'],['D','Dalang'],['M','PIC musik'],...Object.entries(A).map(([k,a])=>[k,a.t.split(' /')[0]])];
+$('#filter').innerHTML=F.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===''}">${esc(t)}</button>`).join('');
+$('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+ document.querySelectorAll('#filter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.body.classList.toggle('focus',!!k);
+ document.querySelectorAll('.beat').forEach(el=>el.classList.toggle('hit',!!k&&el.dataset.who.split(' ').includes(k)));
+ document.querySelectorAll('.moves li').forEach(el=>el.classList.toggle('hit',!!k&&el.dataset.w.split(' ').includes(k)));
+});
+$('#short').addEventListener('change',e=>document.body.classList.toggle('short',e.target.checked));
+}
+</script>
+</body>
+</html>
