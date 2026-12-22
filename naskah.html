@@ -47,6 +47,8 @@ th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px soli
 th{color:var(--muted);font-weight:600;font-size:14px}
 td:first-child{font-weight:800;white-space:nowrap}
 .scroll{overflow-x:auto}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--glow);color:var(--shade);font-weight:800;text-decoration:none}
+.go:hover,.go:focus-visible{background:var(--kelir);outline:none}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
 button{font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
 button:hover{border-color:var(--glow)}button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
@@ -139,7 +141,7 @@ footer{border-top:1px solid var(--line)}
   <p class="when">Naskah wayang bayangan SUKI · Kamis malam, 31 Desember 2026</p>
   <p class="lede">Malam 31 Desember, Prabu Kakapura menyuruh Bima mengejar target sebelum tutup buku. Bima mengejar Wajib Pajak Sakti yang selalu lenyap, lalu berhadapan dengan Buto Tunggakan yang makin besar setiap kali ada yang bilang "nanti saja". Ternyata yang menang bukan gada, tapi pelayanan.</p>
   <div class="facts">
-   <div><b>± 8 menit</b><span>±7 menit kalau bagian [P] dipotong</span></div>
+   <div><b>± 9 menit</b><span>±8,5 menit kalau bagian [P] dipotong</span></div>
    <div><b>6 adegan</b><span>bedhol kayon sampai tancep kayon</span></div>
    <div><b>9 orang</b><span>1 dalang, 1 PIC musik, 7 wayang</span></div>
    <div><b>4 latihan</b><span>27–30 Desember, malam hari</span></div>
@@ -204,7 +206,7 @@ footer{border-top:1px solid var(--line)}
   <p>Kiri: semua yang diucapkan dalang. Kanan: gerak tiap wayang. Pilih tokohmu untuk menyorot bagianmu sendiri.</p>
   <p><b>Wayang tidak pernah bicara.</b> Kalimat "menirukan Bima" atau "menirukan Semar" berarti dalang yang mengucapkannya dengan suara tokoh itu. Saat itu wayangnya cukup menggerakkan tangan atau kepala supaya penonton tahu siapa yang sedang "bicara".</p>
   <div class="tools" role="group" aria-label="Sorot bagian" id="filter"></div>
-  <label class="toggle"><input type="checkbox" id="short"> Versi pendek ±7 menit: sembunyikan bagian bertanda [P]</label>
+  <label class="toggle"><input type="checkbox" id="short"> Versi pendek ±8,5 menit: sembunyikan bagian bertanda [P]</label>
   <div id="script"></div>
   <p class="note" style="margin-top:16px">Kalimat dalang boleh diubah sesuai gaya dalangnya sendiri, asal urutan isyarat untuk wayang tetap sama. Nama tokoh di naskah ini semuanya rekaan atau tokoh wayang. Jangan ditambah nama pegawai sungguhan.</p>
  </div>
@@ -213,7 +215,11 @@ footer{border-top:1px solid var(--line)}
 <section class="band alt" id="musik">
  <div class="wrap">
   <h2>Daftar putar PIC musik</h2>
-  <p>Unduh semua berkas dulu dan putar tanpa internet. Susun urut M1 sampai M8 dalam satu folder. Laptop atau HP masuk mode pesawat supaya tidak ada notifikasi yang ikut berbunyi. Semua lagu diputar dari rekaman resmi penyanyinya. Jangan menyanyikan atau menampilkan liriknya.</p>
+  <p>Semua musik dan efek bunyi sudah jadi, dibuat khusus untuk lakon ini. Tidak ada lagu orang lain yang dipakai. Untuk tampil, pakai pemutar isyarat: PIC musik cukup menekan satu tombol "Lanjut" mengikuti dalang.</p>
+  <p class="noprint"><a class="go" href="pemutar.html">Buka pemutar PIC musik →</a></p>
+  <p class="noprint">Untuk latihan sendiri di rumah, putar rekaman ini. Suara pemandunya buatan komputer dan hanya untuk latihan. Saat tampil, dalang yang bicara.</p>
+  <audio class="noprint" controls preload="none" src="latihan.m4a" style="width:100%;max-width:560px;margin-bottom:14px"></audio>
+  <p class="note">Sebelum tampil, buka pemutarnya dulu sampai tombol "Mulai" muncul, lalu aktifkan mode pesawat supaya tidak ada notifikasi yang ikut berbunyi.</p>
   <div class="scroll"><table>
    <thead><tr><th>Kode</th><th>Isi</th><th>Dipakai di</th></tr></thead>
    <tbody id="playlist"></tbody>
@@ -279,21 +285,21 @@ $('#cast').innerHTML=
 
 // SCRIPT DATA: d=[[speaker,note,text]], g=[[who,text]], m=music, k=knock, p=position note, cut=optional
 const S=[
- {n:'1',t:'Bedhol kayon',time:'0:00–1:00',gist:'Gunungan dicabut, dalang menyapa penonton dan membuka lakon.',b:[
+ {n:'1',t:'Bedhol kayon',time:'0:00–0:52',gist:'Gunungan dicabut, dalang menyapa penonton dan membuka lakon.',b:[
   {m:'M1 gamelan pembuka, keras. Proyektor dinyalakan.',g:[['W','Pegang gunungan tegak di tengah, posisi K. Goyangkan pelan ke kiri dan kanan tiga kali mengikuti musik.']]},
   {m:'M1 dikecilkan, tetap jalan pelan di bawah suara dalang.',d:[['Dalang','','Sugeng dalu! Selamat malam, Bapak Ibu keluarga besar 832! Malam ini malam terakhir tahun 2026. Tutup buku, tutup tahun... semoga tidak ada yang tutup mata karena kekenyangan.']],g:[['W','Gunungan diam.']]},
   {d:[['Dalang','','Perkenalkan, saya Ki Dalang SUKI. Wayang malam ini istimewa. Tidak dibuat dari kulit kerbau, tapi dari pegawai asli, lengkap dengan perut hasil masak-masak tadi sore.']],g:[['W','Gunungan tetap diam.']]},
   {k:'tok-tok-tok',m:'M1 naik sebentar, lalu ganti ke M2 gamelan pelan.',d:[['Dalang','','Lakon malam ini: Bima Mengejar Target!']],g:[['W','Pada ketukan ketiga, cabut gunungan dan bawa keluar pelan ke Sisi Biru. Taruh gunungan di Sisi Biru, lalu bersiap jadi Wajib Pajak (pakai topi).']]}
  ]},
- {n:'2',t:'Jejer di negeri Amarta Pratama',time:'1:00–2:30',gist:'Raja memberi tugas. Bima menerima tanpa berlutut.',b:[
+ {n:'2',t:'Jejer di negeri Amarta Pratama',time:'0:52–2:01',gist:'Raja memberi tugas. Bima menerima tanpa berlutut.',b:[
   {k:'tok',d:[['Dalang','','Alkisah, di negeri Amarta Pratama, negeri yang gemah ripah loh jinawi, wajib pajaknya banyak, parkirannya sedikit, bertakhtalah raja yang bijaksana: Prabu Kakapura!']],g:[['R','Masuk dari Sisi Biru dengan mahkota, langkah besar dan pelan. Berhenti di posisi T, badan menyamping menghadap Sisi Merah.'],['pun','Masuk berderet dari Sisi Merah sambil membungkuk, lalu berlutut berjajar di posisi K.']]},
   {d:[['Dalang','','Para abdi menghadap. Semua berlutut... kecuali satu. Itulah Raden Bima. Bima memang pantang berlutut. Bukan sombong, Bapak Ibu. Lututnya belum dikirim penyedia. Sudah dicek tiga kali, statusnya masih "dalam proses".']],g:[['B','Masuk terakhir dari Sisi Merah membawa gada, dada dibusungkan. Berdiri tegak di posisi T menghadap Raja. Tidak berlutut.']]},
   {d:[['Prabu Kakapura','suara berat','Bima! Hari ini tanggal tiga puluh satu. Jam dua belas malam tutup buku. Target negeri tinggal sedikit lagi. Kejar sampai dapat!']],g:[['R','Menunjuk Bima dengan tangan lurus, lalu menunjuk jam yang diangkat Petruk.'],['P','Angkat jam kardus tinggi-tinggi saat Raja menunjuk, lalu turunkan lagi.']]},
   {d:[['Bima','suara pendek dan tegas','Siap, Prabu. Bima berangkat.'],['Dalang','','Bima itu orangnya lurus. Ngomongnya pendek, jalannya lurus, makannya juga lurus... lurus ke prasmanan.']],g:[['B','Mengangguk satu kali, tegas.']]},
   {k:'tok-tok-tok',m:'M2 berhenti. Efek "wuuush" saat gunungan lewat.',g:[['R','Serahkan gulungan surat tugas ke Bima, lalu keluar ke Sisi Biru. Ambil gunungan, lalu bawa menyeberang lewat posisi L ke Sisi Merah. Bayangannya akan menutup seluruh kain seperti tirai.'],['B','Terima gulungan, angkat sebentar, berbalik, lalu berjalan cepat keluar ke Sisi Merah.'],['pun','Bangun tergopoh-gopoh, menyusul Bima keluar ke Sisi Merah sebelum gunungan lewat.']]}
  ]},
- {n:'3',t:'Mengejar Wajib Pajak Sakti',time:'2:30–4:00',gist:'Setiap didekati, Wajib Pajak Sakti melangkah keluar sorotan dan lenyap.',b:[
-  {k:'tok',m:'M3 "Axel F", volume sedang.',d:[['Dalang','','Berangkatlah Bima bersama empat punakawan, menyusuri kampung, mengetuk pintu wajib pajak satu per satu.']],g:[['B','Masuk dari Sisi Merah, jalan di tempat menyamping di posisi T, menghadap Sisi Biru.'],['pun','Masuk di belakang Bima, ikut jalan di tempat berderet di posisi K.']]},
+ {n:'3',t:'Mengejar Wajib Pajak Sakti',time:'2:01–3:38',gist:'Setiap didekati, Wajib Pajak Sakti melangkah keluar sorotan dan lenyap.',b:[
+  {k:'tok',m:'M3 musik kejar-kejaran, keras ±5 detik, lalu dikecilkan.',d:[['Dalang','','Berangkatlah Bima bersama empat punakawan, menyusuri kampung, mengetuk pintu wajib pajak satu per satu.']],g:[['B','Masuk dari Sisi Merah, jalan di tempat menyamping di posisi T, menghadap Sisi Biru.'],['pun','Masuk di belakang Bima, ikut jalan di tempat berderet di posisi K.']]},
   {k:'tok, tok, tok (pelan, bunyi pintu)',m:'M3 dikecilkan.',d:[['Dalang','','Rumah pertama. Tok, tok, tok! Kulonuwun!']],g:[['B','Berhenti, mengetuk udara tiga kali bersamaan dengan ketukan dalang.'],['pun','Berhenti, ikut menunggu.']]},
   {d:[['Wajib Pajak','suara licin','Oh, pajak? Sudah saya bayar, Den... di dalam mimpi. Bukti setornya juga ketinggalan di mimpi.']],g:[['W','Muncul dari Sisi Biru memakai topi lebar, berdiri di posisi K di depan Bima. Gaya santai, tangan di pinggang.']]},
   {m:'Efek "wuuush".',d:[['Dalang','','Lho, hilang! Inilah Wajib Pajak Sakti. Ilmunya ajian Seribu Alasan. Bima celingak-celinguk. Ke kanan, tidak ada. Ke kiri, tidak ada. Di bawah karpet? Kita tidak punya karpet.']],g:[['B','Melangkah mendekat satu langkah. Lalu menoleh ke kanan dan ke kiri, membungkuk mencari di lantai.'],['W','Saat Bima mendekat, melangkah cepat ke samping keluar sorotan, ke Sisi Biru. Lalu jalan lewat belakang lampu ke Sisi Merah.']]},
@@ -303,48 +309,48 @@ const S=[
   {m:'M3 berhenti.',d:[['Dalang','','Berkali-kali dikejar, berkali-kali hilang. Bima ngos-ngosan. Punakawan ikut ngos-ngosan, padahal dari tadi cuma jalan di belakang.']],g:[['B','Napas terengah: bahu naik-turun besar, lalu turun berlutut satu kaki.'],['pun','Ikut terengah, bahu naik-turun.']]},
   {k:'tok-tok',d:[['Dalang','','Lho, Bima berlutut! Bukan menyembah, Bapak Ibu. Ini namanya kram.']],g:[['B','Memegang betis, bangun pelan, lalu berjalan terpincang-pincang keluar ke Sisi Merah.'],['pun','Diam di posisi K.'],['W','Di luar sorotan: jalan lewat belakang lampu ke Sisi Biru. Pasang tanduk dan taring, gantung topi di punggung.']]}
  ]},
- {n:'4',t:'Goro-goro',time:'4:00–5:45',gist:'Bima beristirahat, punakawan bercanda, dan Semar memberi kunci ceritanya.',b:[
+ {n:'4',t:'Goro-goro',time:'3:38–5:35',gist:'Bima beristirahat, punakawan bercanda, dan Semar memberi kunci ceritanya.',b:[
   {m:'M4 gamelan goro-goro ramai ±5 detik, lalu dikecilkan.',d:[['Dalang','','Kalau bendaranya capek, giliran abdinya bicara. Inilah goro-goro!']],g:[['S','Maju ke posisi T. Pose khas Semar: tangan kanan menunjuk ke depan, tangan kiri di belakang punggung, badan sedikit membungkuk.'],['G','Duduk bersila di posisi K menghadap Semar.'],['P','Duduk bersila di posisi K menghadap Semar.'],['Bg','Duduk bersila di posisi K menghadap Semar.']]},
   {d:[['Petruk','suara cempreng','Romo, Romo... target kok dikejar terus, to? Kaki saya cuma dua, Romo. Yang banyak itu lemburnya.']],g:[['P','Berdiri, menunjuk kakinya sendiri, lalu menghitung dengan jari sampai jarinya habis.']]},
   {cut:1,d:[['Gareng','','Sudah saya hitung, Romo. Kalau kita lari terus sampai jam dua belas, yang tercapai capeknya. Targetnya belum.']],g:[['G','Berdiri, mengangkat kalkulator raksasa, pura-pura menekan tombol, lalu menggeleng.']]},
   {d:[['Bagong','','Sudah, biar aku saja yang jadi Bima! Lihat, aku sudah besar!']],g:[['Bg','Berdiri, berjalan pelan ke posisi L sambil membusungkan dada dan membuka tangan lebar. Bayangannya membesar.']]},
   {d:[['Dalang','','Bagong merasa gagah. Padahal yang besar cuma bayangannya. Orangnya tetap Bagong, perutnya juga tetap.']],g:[['P','Menghampiri Bagong, menepuk pundaknya.'],['Bg','Kaget, lalu berjalan mundur lagi ke posisi K. Bayangannya mengecil.']]},
-  {cut:1,m:'M5 cuplikan "Hati yang Luka" 10–15 detik, lalu dihentikan mendadak.',d:[['Dalang','','Bagong patah hati. Bukan karena ditinggal kekasih... tapi karena ditinggal bayangannya sendiri.']],g:[['Bg','Memegang dada dengan dramatis, kepala menengadah, lalu turun berlutut pelan. Jangan menjatuhkan diri.']]},
-  {d:[['Semar','suara serak dan pelan','Mbegegeg, ugeg-ugeg... Wis, wis, anak-anakku. Dengar Romo. Wajib pajak itu bukan maling yang harus dikejar. Mereka itu mitra. Kalau dikejar, ya lari. Kalau dilayani dengan ramah dan dijelaskan baik-baik, mereka datang sendiri.']],g:[['S','Menggerakkan tangan pelan, menunjuk anak-anaknya satu per satu.']]},
+  {cut:1,m:'M5 musik patah hati ±12 detik, lalu terpotong mendadak.',d:[['Dalang','','Bagong patah hati. Bukan karena ditinggal kekasih... tapi karena ditinggal bayangannya sendiri.']],g:[['Bg','Memegang dada dengan dramatis, kepala menengadah, lalu turun berlutut pelan. Jangan menjatuhkan diri.']]},
+  {m:'Ganti ke M2 gamelan pelan.',d:[['Semar','suara serak dan pelan','Mbegegeg, ugeg-ugeg... Wis, wis, anak-anakku. Dengar Romo. Wajib pajak itu bukan maling yang harus dikejar. Mereka itu mitra. Kalau dikejar, ya lari. Kalau dilayani dengan ramah dan dijelaskan baik-baik, mereka datang sendiri.']],g:[['S','Menggerakkan tangan pelan, menunjuk anak-anaknya satu per satu.']]},
   {d:[['Petruk','','Jadi senjatanya apa, Romo? Gada?'],['Semar','','Senjatanya senyum, salam, sapa. Ditambah penjelasan yang gampang dimengerti.'],['Dalang','','Para punakawan mengangguk-angguk. Mengerti atau tidak, yang penting mengangguk dulu. Namanya juga rapat.']],g:[['G','Mengangguk besar dan lama, bersamaan dengan Petruk dan Bagong, sampai berlebihan.'],['P','Mengangguk besar dan lama, bersamaan.'],['Bg','Mengangguk besar dan lama, bersamaan.']]},
-  {k:'tok-tok-tok',m:'M4 berhenti. Efek "wuuush" saat gunungan lewat.',g:[['R','Bawa gunungan dari Sisi Merah menyeberang lewat posisi L ke Sisi Biru. Taruh gunungan di Sisi Biru dan bersiap masuk lagi di adegan 6.'],['pun','Diam di posisi K selama gunungan lewat. Semar kembali duduk di K.']]}
+  {k:'tok-tok-tok',m:'Musik berhenti. Efek "wuuush" saat gunungan lewat.',g:[['R','Bawa gunungan dari Sisi Merah menyeberang lewat posisi L ke Sisi Biru. Taruh gunungan di Sisi Biru dan bersiap masuk lagi di adegan 6.'],['pun','Diam di posisi K selama gunungan lewat. Semar kembali duduk di K.']]}
  ]},
- {n:'5',t:'Perang melawan Buto Tunggakan',time:'5:45–7:15',gist:'Raksasa membesar setiap kali ada yang bilang "nanti saja". Gada tidak mempan, pelayanan yang mempan.',b:[
+ {n:'5',t:'Perang melawan Buto Tunggakan',time:'5:35–7:26',gist:'Raksasa membesar setiap kali ada yang bilang "nanti saja". Gada tidak mempan, pelayanan yang mempan.',b:[
   {k:'trrrek',m:'Efek geledek, lalu M6 gamelan perang.',d:[['Dalang','','Tiba-tiba bumi bergetar! Muncullah raksasa: Buto Tunggakan!']],g:[['W','Masuk dari Sisi Biru memakai tanduk dan taring, tangan dibuka lebar seperti mau menerkam. Berhenti di posisi T.'],['pun','Kaget, lalu mundur berkerumun ke arah Sisi Merah, tetap di posisi K.']]},
   {d:[['Buto Tunggakan','suara besar','Hua-ha-ha! Setiap kali ada yang bilang "nanti saja", aku tambah besar!'],['Bagong','','Waduh... nanti saja deh, Mas Buto...']],g:[['W','Satu langkah ke arah lampu, ke antara T dan L. Bayangannya membesar.'],['Bg','Menunjuk Buto sambil gemetar.']]},
   {cut:1,d:[['Petruk','','Iya, nanti saja...'],['Dalang','','Hush! Jangan bilang "nanti" lagi!']],g:[['W','Satu langkah lagi ke posisi L. Sekarang raksasa sekali.'],['G','Menutup mulut Petruk dengan tangan.']]},
-  {m:'M7 "Eye of the Tiger", mulai dari intro.',d:[['Dalang','','Tapi tenang! Bima sudah sembuh dari kramnya. Gada Rujakpolo diangkat tinggi!']],g:[['B','Masuk dari Sisi Merah membawa gada, berdiri gagah di posisi K menghadap Buto.']]},
+  {m:'M7 musik Bima bangkit, keras ±5 detik, lalu dikecilkan.',d:[['Dalang','','Tapi tenang! Bima sudah sembuh dari kramnya. Gada Rujakpolo diangkat tinggi!']],g:[['B','Masuk dari Sisi Merah membawa gada, berdiri gagah di posisi K menghadap Buto.']]},
   {k:'trrrek setiap ayunan',d:[['Dalang','','Pukulan pertama... meleset. Pukulan kedua... meleset juga. Buto Tunggakan memang tidak bisa dipukul. Makin dipukul, makin ngamuk.']],g:[['B','Gerak lambat: ayunkan gada ke arah Buto pelan sekali, dua kali. Jaga jarak, tidak menyentuh siapa pun.'],['W','Gerak lambat: condong menghindar setiap ayunan.']]},
   {m:'M7 dikecilkan, lalu berhenti.',d:[['Semar','','Ngger, taruh gadamu. Ingat pesan Romo.']],g:[['S','Berjalan ke Bima, menepuk pundaknya, menunjuk gada, lalu menunjuk ke lantai.']]},
   {d:[['Dalang','','Dan Bima yang pantang berlutut itu... membungkuk. Tersenyum. Salam. Sapa.'],['Bima','','Mari, Pak, kami bantu jelaskan. Tidak usah takut, kita urus sama-sama.']],g:[['B','Meletakkan gada pelan di lantai. Mengulurkan tangan kanan ke arah Buto sambil membungkuk sedikit.']]},
   {m:'Efek balon kempes atau peluit turun.',d:[['Dalang','','Lho, lho! Buto Tunggakan makin kecil... makin kecil... dan ternyata dia si Wajib Pajak Sakti tadi! Raksasanya cuma tunggakan yang membesar karena didiamkan.']],g:[['W','Pelan-pelan mundur ke posisi K sampai seukuran Bima. Lepas tanduk, pakai lagi topi lebar.']]},
   {d:[['Wajib Pajak','','Maaf, Den. Saya kabur karena takut. Ternyata dilayani begini, saya malah lega. Saya setor sekarang!']],g:[['W','Menyerahkan amplop besar ke Bima, lalu bersalaman dengan tangan diayun naik-turun besar.'],['B','Menerima amplop dan mengangkatnya tinggi.']]}
  ]},
- {n:'6',t:'Tancep kayon',time:'7:15–8:15',gist:'Target tercapai, hitung mundur bersama penonton, gunungan ditancapkan.',b:[
-  {k:'tok',m:'M8 "The Final Countdown", mulai dari intro.',d:[['Dalang','','Jam di negeri Amarta Pratama menunjukkan pukul sebelas lima puluh sembilan. Bima datang tepat waktu. Target negeri... TERCAPAI!']],g:[['R','Masuk dari Sisi Biru, berdiri di posisi T di tengah.'],['P','Berdiri, mengangkat panah TARGET yang mengarah ke atas di posisi K.'],['all','Semua berdiri berjajar menyamping menghadap Raja.']]},
+ {n:'6',t:'Tancep kayon',time:'7:26–9:15',gist:'Target tercapai, hitung mundur bersama penonton, gunungan ditancapkan.',b:[
+  {k:'tok',m:'M8 musik target tercapai, keras ±5 detik, lalu dikecilkan.',d:[['Dalang','','Jam di negeri Amarta Pratama menunjukkan pukul sebelas lima puluh sembilan. Bima datang tepat waktu. Target negeri... TERCAPAI!']],g:[['R','Masuk dari Sisi Biru, berdiri di posisi T di tengah.'],['P','Berdiri, mengangkat panah TARGET yang mengarah ke atas di posisi K.'],['all','Semua berdiri berjajar menyamping menghadap Raja.']]},
   {d:[['Prabu Kakapura','','Bagus, Bima! Ternyata target itu tidak dikejar pakai gada, tapi dijemput dengan pelayanan.']],g:[['R','Menepuk pundak Bima.']]},
   {m:'Pada hitungan "satu": efek kembang api. M8 tetap jalan.',d:[['Dalang','','Ayo, Bapak Ibu, kita hitung bareng! Lima... empat... tiga... dua... satu!']],g:[['all','Pada hitungan "satu", semua mengangkat kedua tangan tinggi-tinggi bersamaan, lalu diam.']]},
   {k:'tok-tok',m:'M8 dikecilkan, ganti ke M1 gamelan penutup.',d:[['Dalang','pantun penutup','Dari Kilo Lima melihat senja, / perahu pulang membawa ikan; / tahun berganti, tetap bekerja, / target dijemput dengan pelayanan.']],g:[['R','Keluar ke Sisi Biru (lenyap).'],['B','Keluar ke Sisi Merah (lenyap).'],['pun','Keluar ke Sisi Merah (lenyap).'],['W','Keluar ke Sisi Biru, ambil gunungan, lalu bawa ke tengah posisi K dan berdiri tegak memegangnya (tancep kayon).']]},
   {k:'tok-tok-tok',m:'M1 naik, lalu proyektor dimatikan. Musik pelan-pelan hilang.',d:[['Dalang','','Selamat Tahun Baru 2027! Lakon selesai, wayang pamit, dalang juga pamit... mau cari sisa makanan. Tancep kayon!']],g:[['W','Gunungan diam sampai lampu mati.']]},
-  {m:'Lampu area acara dan lampu tumblr dinyalakan lagi.',d:[['Dalang','','Inilah para wayang kita malam ini: tim SUKI!']],g:[['all','Setelah terang, semua keluar ke depan kain, berdiri berjajar, lalu membungkuk bersama ke penonton.']]}
+  {m:'Lampu area acara dan lampu tumblr dinyalakan lagi. M8 keras sebentar, lalu memudar.',d:[['Dalang','','Inilah para wayang kita malam ini: tim SUKI!']],g:[['all','Setelah terang, semua keluar ke depan kain, berdiri berjajar, lalu membungkuk bersama ke penonton.']]}
  ]}
 ];
 
 const P=[
- ['M1','Gamelan pembuka dan penutup. Rekaman gending Jawa, misalnya "Ayak-ayakan" atau "Ladrang Wilujeng".','Adegan 1 dan akhir adegan 6'],
- ['M2','Gamelan pelan untuk jejer. Boleh berkas yang sama dengan M1, volumenya diturunkan.','Adegan 2'],
- ['M3','"Axel F", Harold Faltermeyer (1984). Instrumental.','Adegan 3, kejar-kejaran'],
- ['M4','Rekaman gamelan goro-goro yang ramai.','Awal adegan 4'],
- ['M5','"Hati yang Luka", Betharia Sonata (1988). Cuplikan 10–15 detik saja. [P]','Adegan 4, Bagong patah hati'],
- ['M6','Gamelan perang (sampak) dari rekaman wayang kulit.','Awal adegan 5'],
- ['M7','"Eye of the Tiger", Survivor (1982).','Adegan 5, Bima masuk'],
- ['M8','"The Final Countdown", Europe (1986).','Adegan 6, target tercapai'],
- ['Efek','"Wuuush" (gunungan lewat dan Wajib Pajak lenyap), geledek, balon kempes atau peluit turun, kembang api.','Lihat tanda di naskah']
+ ['M1','Gamelan pembuka dan penutup.','Adegan 1 dan akhir adegan 6'],
+ ['M2','Gamelan pelan.','Adegan 2 dan nasihat Semar di adegan 4'],
+ ['M3','Musik kejar-kejaran bergaya synth 80-an.','Adegan 3'],
+ ['M4','Gamelan goro-goro yang ramai.','Awal adegan 4'],
+ ['M5','Balada sedih yang berlebihan, ±12 detik. [P]','Adegan 4, Bagong patah hati'],
+ ['M6','Gamelan perang yang cepat.','Awal adegan 5'],
+ ['M7','Musik pahlawan bersemangat bergaya rock 80-an.','Adegan 5, Bima masuk'],
+ ['M8','Musik kemenangan bergaya synth 80-an.','Adegan 6, target tercapai'],
+ ['Efek','"Wuuush", geledek, raksasa kempes, kembang api, jreng, dan musik terpotong.','Lihat tanda di naskah']
 ];
 $('#playlist').innerHTML=P.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
 
@@ -373,7 +379,7 @@ const N=[
   ['Bantal untuk perut Semar dan Bagong','Diikat dengan selendang atau sabuk.'],
   ['Alat','Kardus bekas, cutter, gunting, lem tembak, lakban, karet, tali, dan dua bando.']]],
  ['Koordinasi dengan panitia',[
-  ['Slot dan urutan tampil','Naskah ±8 menit. Kalau slotnya kurang, pakai versi pendek ±7 menit.'],
+  ['Slot dan urutan tampil','Naskah ±9 menit, versi pendek ±8,5 menit, belum termasuk jalan L-way. Minta slot minimal 12 menit.'],
   ['Kain terpasang sejak sore','Kain sekaligus bisa jadi layar video jam 18.30 dan latar panggung.'],
   ['Gelap saat SUKI tampil','Tentukan siapa yang mematikan lampu tiang lapangan, lampu gedung, dan lampu tumblr (kabel roll bersaklar), lalu menyalakannya lagi setelah tampil.'],
   ['Mikrofon dan cek suara','Cek suara bersama saat gladi Rabu, 30 Des.'],
@@ -383,12 +389,12 @@ $('#needs').innerHTML=N.map(g=>`<div class="grp"><h3>${esc(g[0])}</h3><ul>${g[1]
 
 const D=[
  ['Senin, 21 Des','',['Bagikan halaman naskah ini ke grup WA.','Tanyakan ke panitia: durasi slot, urutan tampil, kain boleh terpasang sejak sore, dan siapa yang memegang saklar lampu.']],
- ['Selasa, 22 Des','',['Peran dibagi, dalang dan PIC musik ditetapkan.','Dalang mulai membaca naskah keras-keras dan mencoba suara tiap tokoh.','PIC musik mengunduh M1–M8 dan efek bunyi.','Beli kain, bambu, tali, dan lakban. Kumpulkan kardus bekas.']],
+ ['Selasa, 22 Des','',['Peran dibagi, dalang dan PIC musik ditetapkan.','Dalang mulai membaca naskah keras-keras dan mencoba suara tiap tokoh.','PIC musik mencoba pemutar isyarat sambil membaca naskah.','Beli kain, bambu, tali, dan lakban. Kumpulkan kardus bekas.']],
  ['Rabu, 23 Des','',['Sore: buat semua properti kardus bareng-bareng (±2 jam).','Malam (pilihan): uji properti dengan proyektor ke tembok putih di ruangan gelap. Cek apakah hidung Petruk, tanduk, dan huruf TARGET terbaca.']],
  ['Kamis–Sabtu, 24–26 Des','',['Cuti bersama dan libur Natal. Tidak ada latihan.','Wayang cukup membaca bagian masing-masing di halaman ini. Pakai tombol sorot tokoh.','Dalang menghafal urutan cerita, tidak perlu hafal kata per kata.']],
  ['Minggu, 27 Des','lat',['Latihan 1, malam ±19.30–21.00, di lapangan tenis atau tempat lain yang gelap.','Pasang kain sementara, tempel lakban K, T, L, dan dua sisi.','Baca naskah bersama 15 menit, lalu blok gerak adegan 1–3.']],
- ['Senin, 28 Des','lat',['Latihan 2, malam setelah jam kantor.','Blok gerak adegan 4–6.','Jalan penuh pertama dengan musik dari HP, catat durasinya.']],
- ['Selasa, 29 Des','lat',['Latihan 3 memakai proyektor dan speaker sungguhan.','Jalan penuh dua kali. Kalau lebih dari 8 menit, potong bagian [P].','Perbaiki bagian yang bayangannya belum terbaca.']],
+ ['Senin, 28 Des','lat',['Latihan 2, malam setelah jam kantor.','Blok gerak adegan 4–6.','Jalan penuh pertama dengan pemutar isyarat, catat durasinya.']],
+ ['Selasa, 29 Des','lat',['Latihan 3 memakai proyektor dan speaker sungguhan.','Jalan penuh dua kali. Kalau slotnya mepet, potong bagian [P].','Perbaiki bagian yang bayangannya belum terbaca.']],
  ['Rabu, 30 Des','lat',['Gladi resik malam di lapangan tenis. Kain dan rangka dipasang di posisi akhir (garis servis belakang).','Cek suara dengan panitia, cek gelap, dan latih masuk dari jalan L-way ke balik kain.','Properti disimpan di satu kardus besar berlabel SUKI.']],
  ['Kamis, 31 Des','hot',['Siang: cek ikatan rangka dan kain.','Sebelum magrib: posisikan proyektor dan tempel kabel.','Setelah Isya: cek proyektor dan mikrofon sekali lagi.','20.30: semua wayang siap di tempat tunggu dengan properti. Tampil, lalu nyalakan lagi lampu.']]
 ];
