@@ -69,6 +69,9 @@ button[aria-pressed=true]{background:var(--glow);color:var(--shade);border-color
 .say p{margin:0 0 6px;font-size:17px}
 .say b{color:var(--glow)}
 .say i{color:var(--muted);font-style:normal;font-size:14px}
+.ln:not(.D){--c:var(--muted);border-left:4px solid var(--c);padding-left:10px}
+.ln:not(.D) b{color:var(--c)}
+.ln.R{--c:#ffb3a5}.ln.B{--c:#a9cdf5}.ln.S{--c:#e6d5b0}.ln.G{--c:#b9e0a5}.ln.P{--c:#f5bfdc}.ln.Bg{--c:#ffd75e}.ln.W{--c:#a3e4d9}.ln.Z{--c:#ff8d76}
 .moves{list-style:none;margin:0;padding:0;font-size:15px}
 .moves li{padding:3px 0 3px 10px;border-left:3px solid var(--line);margin-bottom:4px}
 .moves li b{display:block;font-size:13px;color:var(--muted)}
@@ -122,6 +125,7 @@ footer{border-top:1px solid var(--line)}
  .scene .gist{font-size:9pt;margin-bottom:2px;break-after:avoid}
  .beat{break-inside:avoid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:0 12px;padding:6px 0;opacity:1!important}
  .say p{font-size:11.5pt;margin-bottom:3px}
+ .ln:not(.D){--c:#777!important;border-left-width:2.5pt;padding-left:6px}.ln:not(.D) b{color:#111;text-transform:uppercase;font-size:10.5pt}
  .moves{font-size:9pt;margin-top:0!important}.moves li{margin-bottom:2px;padding:1px 0 1px 7px}.moves li b{font-size:8pt}
  .chip{border:1px solid #999;background:#fff!important;color:#111!important;font-size:8.5pt;padding:1px 6px}
  .beat.cut .say::before{background:#ddd;color:#111}
@@ -151,7 +155,7 @@ footer{border-top:1px solid var(--line)}
 </header>
 
 <nav class="nav" aria-label="Bagian halaman">
- <a href="#pemain">Pemain</a><a href="#kode">Posisi dan ketukan</a><a href="#naskah">Naskah</a><a href="#musik">Musik</a><a href="#kebutuhan">Kebutuhan</a><a href="#latihan">Jadwal latihan</a>
+ <a href="#pemain">Pemain</a><a href="#kode">Posisi dan ketukan</a><a href="#naskah">Naskah</a><a href="properti.html">Gambar properti</a><a href="#musik">Musik</a><a href="#kebutuhan">Kebutuhan</a><a href="#latihan">Jadwal latihan</a>
 </nav>
 
 <section class="band" id="pemain">
@@ -207,7 +211,7 @@ footer{border-top:1px solid var(--line)}
  <div class="wrap">
   <h2>Naskah</h2>
   <p>Kiri: semua yang diucapkan dalang. Kanan: gerak tiap wayang. Pilih tokohmu untuk menyorot bagianmu sendiri.</p>
-  <p><b>Wayang tidak pernah bicara.</b> Kalimat "menirukan Bima" atau "menirukan Semar" berarti dalang yang mengucapkannya dengan suara tokoh itu. Saat itu wayangnya cukup menggerakkan tangan atau kepala supaya penonton tahu siapa yang sedang "bicara".</p>
+  <p>Nama di depan kalimat menunjukkan siapa yang sedang bicara di cerita. <b>Dalang</b> berarti narasi. Semua kalimat tetap diucapkan dalang dengan suara yang diganti-ganti. Wayangnya tidak bersuara, cukup menggerakkan tangan atau kepala saat tokohnya bicara.</p>
   <div class="tools" role="group" aria-label="Sorot bagian" id="filter"></div>
   <label class="toggle"><input type="checkbox" id="short"> Versi pendek ±8,5 menit: sembunyikan bagian bertanda [P]</label>
   <div id="script"></div>
@@ -234,6 +238,7 @@ footer{border-top:1px solid var(--line)}
  <div class="wrap">
   <h2>Daftar kebutuhan</h2>
   <p>Perkiraan biaya belanja ±Rp350–500 ribu: kain, bambu, tali, dan lakban. Proyektor, speaker, mikrofon, dan kabel roll pinjam dari kantor atau panitia.</p>
+  <p class="noprint"><a class="go" href="properti.html">Lihat gambar dan ukuran properti kardus →</a></p>
   <div class="groups" id="needs"></div>
  </div>
 </section>
@@ -270,7 +275,7 @@ const label=k=>k==='pun'?'Punakawan (Semar, Gareng, Petruk, Bagong)':k==='all'?'
 $('#cast').innerHTML=
  `<div class="who crew"><span class="tag">Dalang · laki-laki</span><h3>Ki Dalang SUKI</h3><dl><dt>Tugas</dt><dd>Bercerita, menyuarakan semua tokoh, membunyikan ketukan, dan memimpin tempo.</dd><dt>Cocok untuk</dt><dd>Yang paling lucu, suaranya jelas, dan tidak gugup di depan pimpinan.</dd><dt>Bawaan</dt><dd>Mikrofon wireless, kotak kayu dan pemukul, naskah cetak huruf besar.</dd></dl><p class="name">Pemeran: ____________</p></div>`+
  `<div class="who crew"><span class="tag">PIC musik · laki-laki</span><h3>Penjaga speaker</h3><dl><dt>Tugas</dt><dd>Memutar M1–M8 dan efek bunyi sesuai naskah, lalu menyalakan dan mematikan proyektor.</dd><dt>Cocok untuk</dt><dd>Yang teliti dan tenang.</dd><dt>Bawaan</dt><dd>Laptop atau HP berisi daftar putar, naskah, senter kecil yang diarahkan ke bawah.</dd></dl><p class="name">Pemeran: ____________</p></div>`+
- Object.entries(A).map(([k,a])=>`<div class="who"><span class="tag">${a.n}</span><h3>${esc(a.t)}</h3><dl><dt>Cocok untuk</dt><dd>${esc(a.fit)}</dd><dt>Properti</dt><dd>${esc(a.prop)}</dd><dt>Catatan</dt><dd>${esc(a.extra)}</dd></dl><p class="name">Pemeran: ____________</p></div>`).join('');
+ Object.entries(A).map(([k,a])=>`<div class="who"><span class="tag">${a.n}</span><h3>${esc(a.t)}</h3><dl><dt>Cocok untuk</dt><dd>${esc(a.fit)}</dd><dt>Properti</dt><dd>${esc(a.prop)}</dd><dt>Catatan</dt><dd>${esc(a.extra)}</dd></dl><p class="noprint" style="margin:8px 0 0;font-size:14px"><a href="properti.html#tokoh-${k}">Lihat gambar propertinya →</a></p><p class="name">Pemeran: ____________</p></div>`).join('');
 
 // zones diagram
 (()=>{const s=$('#zones');let g='';
@@ -405,10 +410,11 @@ $('#dates').innerHTML=D.map(x=>`<li class="${x[1]}"><b>${x[0]}</b><div><ul>${x[2
 
 // render script
 const keysOf=w=>GROUP[w]||[w];
+const VOICE={'Prabu Kakapura':'R','Bima':'B','Semar':'S','Gareng':'G','Petruk':'P','Bagong':'Bg','Wajib Pajak':'W','Buto Tunggakan':'Z'};
 $('#script').innerHTML=S.map(sc=>`<section class="scene"><header><h3>Adegan ${sc.n}: ${esc(sc.t)}</h3><span>${sc.time}</span></header><p class="gist">${esc(sc.gist)}</p>${sc.b.map(b=>{
- const who=new Set();(b.g||[]).forEach(([w])=>keysOf(w).forEach(k=>who.add(k)));if(b.d)who.add('D');if(b.m||b.k)who.add('M');if(b.k)who.add('D');
+ const who=new Set();(b.g||[]).forEach(([w])=>keysOf(w).forEach(k=>who.add(k)));if(b.d){who.add('D');b.d.forEach(([s])=>VOICE[s]&&who.add(VOICE[s][0]==='Z'?'W':VOICE[s]))}if(b.m||b.k)who.add('M');if(b.k)who.add('D');
  const cues=(b.k?`<span class="chip k">Ketukan: ${esc(b.k)}</span>`:'')+(b.m?`<span class="chip m">Musik: ${esc(b.m)}</span>`:'');
- const say=(b.d||[]).map(([s,n,t])=>{const as=s==='Dalang'?'':`, menirukan ${s}`;const note=(as||n)?` <i>(${esc(as.slice(2))}${as&&n?', ':''}${esc(n)})</i>`:'';return `<p><b>Dalang</b>${note}: ${esc(t).replace(/ \/ /g,'<br>')}</p>`}).join('')||'<p><i>(dalang diam, musik saja)</i></p>';
+ const say=(b.d||[]).map(([s,n,t])=>`<p class="ln ${VOICE[s]||'D'}"><b>${esc(s)}</b>${n?` <i>(${esc(n)})</i>`:''}: ${esc(t).replace(/ \/ /g,'<br>')}</p>`).join('')||'<p><i>(dalang diam, musik saja)</i></p>';
  const mv=(b.g||[]).map(([w,t])=>`<li data-w="${keysOf(w).join(' ')}"><b>${esc(label(w))}</b>${esc(t)}</li>`).join('');
  return `<article class="beat${b.cut?' cut':''}" data-who="${[...who].join(' ')}">${cues?`<div class="cues">${cues}</div>`:''}<div class="say">${say}</div><ul class="moves">${mv}</ul></article>`}).join('')}</section>`).join('');
 
