@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 #next{width:100%;min-height:110px;font-size:26px;background:var(--glow);color:var(--shade);border:0}
 #next:disabled{opacity:.5}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.jauh{margin-top:26px;justify-content:space-between}
 #stop{background:var(--red);border:0;color:#fff}
 .fx button{font-size:14px;min-height:44px}
 label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-height:44px}
@@ -43,10 +44,10 @@ body.short li.p{display:none}
   <h1>Pemutar PIC Musik: Bima Mengejar Target</h1>
   <div class="now"><small>Sedang berbunyi</small><b id="cur">Belum mulai</b><small>Tekan Lanjut saat</small><b id="when"></b><small id="act"></small></div>
   <button id="next" disabled>Memuat suara…</button>
-  <div class="row"><button id="back">← Mundur satu</button><button id="stop">Matikan semua</button></div>
+  <div class="row jauh"><button id="back">← Mundur satu</button><button id="stop">Matikan semua</button></div>
   <label>Volume musik <input type="range" id="vol" min="0" max="150" value="100"></label>
   <label><input type="checkbox" id="short"> Versi pendek: lewati bagian [P]</label>
-  <p class="muted">Tombol spasi atau panah kanan sama dengan Lanjut. Tidak perlu internet setelah halaman ini terbuka.</p>
+  <p class="muted">Tombol spasi atau panah kanan sama dengan Lanjut. Berkas ini jalan tanpa internet.</p>
   <div class="row fx" id="fx" aria-label="Efek bunyi cadangan"></div>
  </div>
  <div><p class="muted">Ketuk salah satu baris untuk melompat ke isyarat itu.</p><ol id="list"></ol></div>
@@ -109,11 +110,14 @@ const step=(n,d)=>{n+=d;while(skip(n))n+=d;return n};
 function run(n){if(!ac||n>=C.length||n<0)return;ac.resume();const x=C[n][2];if(x.fx)fx(x.fx);
  if(x.off!==undefined)off(x.off);else if(x.b)play(x.b,x.v);else if(x.v!==undefined){if(!bed){for(let j=n;j>=0;j--)if(C[j][2].b){play(C[j][2].b,x.v);break}}else ramp(el[bed].g,x.v,.5)}
  i=n;show()}
+function tetap(){const b=$('.now'),t=['#when','#act'].map(s=>$(s).textContent);b.style.minHeight='';let m=0;for(const c of C){$('#when').textContent=c[0];$('#act').textContent='Yang terjadi: '+c[1];m=Math.max(m,b.offsetHeight)}$('#when').textContent=t[0];$('#act').textContent=t[1];b.style.minHeight=m+'px'} // tombol Lanjut tidak boleh bergeser
+addEventListener('resize',tetap);
 function show(){const n=step(i,1),c=C[n];$('#cur').textContent=bed?NAMA[bed]:(i<0?'Belum mulai':'Hening');
  $('#when').textContent=c?c[0]:'Pertunjukan selesai';$('#act').textContent=c?'Yang terjadi: '+c[1]:'';
  $('#next').disabled=!c;$('#next').textContent=!c?'Selesai':i<0?'Mulai':'Lanjut →';
  document.querySelectorAll('#list li').forEach((li,j)=>{li.classList.toggle('on',j===n);li.classList.toggle('done',j<=i)});
  const o=document.querySelector('#list li.on');if(o&&innerWidth>720)o.scrollIntoView({block:'nearest'})}
+tetap();
 $('#list').innerHTML=C.map((c,j)=>`<li class="${c[3]?'p':''}"><button data-j="${j}"><b>${j+1}</b><span>${c[0]}<small>${c[1]}</small></span></button></li>`).join('');
 $('#list').onclick=e=>{const b=e.target.closest('button');if(b)run(+b.dataset.j);b&&b.blur()};
 $('#fx').innerHTML=Object.entries(FX).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
