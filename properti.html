@@ -78,7 +78,7 @@ button[aria-pressed=true]{background:var(--glow);color:var(--shade);border-color
   <a class="back" href="naskah.html">← Kembali ke naskah</a>
   <h1>Properti Kardus</h1>
   <p class="when">Bima Mengejar Target · wayang bayangan SUKI</p>
-  <p class="lede">Ada 13 properti. Di tiap kartu, gambar kiri adalah bentuk yang dibuat beserta ukurannya, dan gambar kanan adalah bayangan yang dilihat penonton.</p>
+  <p class="lede">Ada 14 properti. Di tiap kartu, gambar kiri adalah bentuk yang dibuat beserta ukurannya, dan gambar kanan adalah bayangan yang dilihat penonton.</p>
  </div>
 </header>
 
@@ -96,7 +96,7 @@ button[aria-pressed=true]{background:var(--glow);color:var(--shade);border-color
   <h2 style="margin-top:20px">Bagi kerja bertiga-tiga</h2>
   <div class="tim">
    <div><b>Kelompok 1: yang besar</b><span>Gunungan, panah TARGET, gada</span></div>
-   <div><b>Kelompok 2: yang banyak lubang</b><span>Jam, amplop, lalu gulungan</span></div>
+   <div><b>Kelompok 2: yang banyak lubang</b><span>Jam, amplop, gulungan, lalu kalkulator</span></div>
    <div><b>Kelompok 3: yang dipakai di badan</b><span>Mahkota, gelung, kuncung, hidung, topi, tanduk dan taring, bantal</span></div>
   </div>
  </div>
@@ -203,6 +203,10 @@ const ITEM=[
  a:meja(`<path d="M62 82Q130 66 198 82Q214 122 198 166Q130 182 62 166Q46 122 62 82Z" fill="#a89878" transform="translate(3 4)"/><path d="M62 82Q130 66 198 82Q214 122 198 166Q130 182 62 166Q46 122 62 82Z" fill="#f3e6c8"/><path d="M74 92Q90 100 94 112M186 92Q170 100 166 112M74 156Q90 148 94 138M186 156Q170 148 166 138" fill="none" stroke="#cdb98e" stroke-width="2.500" stroke-linecap="round"/><path d="M12 112Q130 128 248 112V134Q130 150 12 134Z" fill="#d2412f"/><path d="M12 118Q130 134 248 118M12 127Q130 143 248 127" fill="none" stroke="#f0a08f" stroke-width="1.800"/>`+garis(54,200,206,200,'±45 cm',130,220)+`<text class="dt" x="130" y="50" text-anchor="middle">selendang atau sabuk</text>`),
  b:kelir(di(110,240,G,orang({perut:[17,-103,29,24],tangan:[[[-2,-130],[-24,-116],[-14,-92]],[[4,-130],[30,-134],[44,-152]]],kaki:[[[-4,-86],[-10,-46],[-14,-5]],[[8,-86],[16,-46],[16,-5]]]})),'g'),
  l:['Pakai bantal sungguhan, tidak perlu dibuat dari kardus.','Ikat kencang di perut, lalu tutup dengan kaus longgar.','Bantal Bagong dibuat paling besar supaya beda dari Semar.']},
+{id:'kalkulator',n:'Kalkulator raksasa',s:['G'],ket:'Adegan 4',
+ a:meja(kardus('kalkulator',3.05,82,14)+garis(82,214,219.2,214,'45 cm',151,234)+garis(66,14,66,197,'60 cm',60,110,'end')),
+ b:kelir(di(70,240,G,orang({tangan:[[[2,-130],[28,-118],[50,-122]],[[0,-126],[24,-96],[52,-92]]]}))+bayang('kalkulator',G,134,68),'h'),
+ l:['Tiap garis angka 832 adalah satu lubang, jadi tidak ada bagian yang copot.','Muka angkanya menghadap kain.','Taruh di lantai dekat lakban merah sejak awal, lalu ambil di awal adegan 4.']},
 {id:'hidung',n:'Hidung panjang Petruk',s:['P'],ket:'Dipakai terus',
  a:meja(`<g transform="translate(26 92)"><path d="M0 0L102 -62.500A120 120 0 0 1 102 62.500Z" fill="${K2}" transform="translate(3 3.500)"/><path d="M0 0L102 -62.500A120 120 0 0 1 102 62.500Z" fill="${K1}"/><path d="M0 0L98 -60" stroke="${K2}" stroke-width="2" stroke-dasharray="6 5" transform="translate(4 7)"/></g><path d="M156 92h24m-8 -8l9 8l-9 8" class="dim" stroke-width="2.500"/><g transform="translate(192 74)"><path d="M50 18L10 -4Q2 18 10 40Z" fill="${K1}"/><ellipse cx="10" cy="18" rx="7" ry="22" fill="${K2}"/><path d="M10 -4C-14 -20 -14 -20 -6 -34M10 40C-14 56 -14 56 -6 70" fill="none" class="tali" stroke-width="2.200"/></g>`+`<text class="dt" x="52" y="54" text-anchor="middle">20 cm</text><text class="dt" x="156" y="42" text-anchor="middle">22 cm</text><text class="dt" x="84" y="196" text-anchor="middle">potong seperti</text><text class="dt" x="84" y="214" text-anchor="middle">irisan piza</text><text class="dt" x="212" y="196" text-anchor="middle">gulung,</text><text class="dt" x="212" y="214" text-anchor="middle">beri karet</text>`),
  b:kelir(di(92,470,2.55,orang({tangan:[[[4,-128],[28,-112],[50,-128]]]})+`<path d="M10 -156L35 -149.500L12.500 -147Z" fill="${INK}" stroke="${INK}" stroke-width="1.500" stroke-linejoin="round"/><path d="M12 -151.500L-9 -150" stroke="${INK}" stroke-width="1"/>`),'i'),
@@ -231,11 +235,11 @@ const ITEM=[
 
 $('#grid').innerHTML=ITEM.map(i=>`<article class="card" id="${i.id}" data-s="${i.s.join(' ')}"><div class="duo"><figure role="img" aria-label="Bentuk dan ukuran ${i.n}">${i.a}<figcaption>Yang dibuat</figcaption></figure><figure role="img" aria-label="Bayangan ${i.n} di kain">${i.b}<figcaption>Bayangannya di kain</figcaption></figure></div><div class="isi"><h3>${i.n}</h3><p class="siapa">${i.s.map(k=>T[k]).join(' dan ')} · ${i.ket}</p><ul>${i.l.map(t=>`<li>${t}</li>`).join('')}</ul></div></article>`).join('');
 
-const F=[['','Semua'],...Object.entries(T).filter(([k])=>ITEM.some(i=>i.s.includes(k)))];
+const F=[['','Semua'],...Object.entries(T)];
 $('#filter').innerHTML=F.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!k}">${t}</button>`).join('');
 const pilih=k=>{document.querySelectorAll('#filter button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));document.querySelectorAll('.card').forEach(c=>c.hidden=!!k&&!c.dataset.s.split(' ').includes(k))};
 $('#filter').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pilih(b.dataset.k)});
-const dariTautan=()=>{const h=location.hash.slice(1);if(h.startsWith('tokoh-')&&ITEM.some(i=>i.s.includes(h.slice(6)))){pilih(h.slice(6));$('#daftar').scrollIntoView()}else if(h&&document.getElementById(h))document.getElementById(h).scrollIntoView()};
+const dariTautan=()=>{const h=location.hash.slice(1);if(h.startsWith('tokoh-')&&T[h.slice(6)]){pilih(h.slice(6));$('#daftar').scrollIntoView()}else if(h&&document.getElementById(h))document.getElementById(h).scrollIntoView()};
 addEventListener('hashchange',dariTautan);dariTautan();
 }
 </script>

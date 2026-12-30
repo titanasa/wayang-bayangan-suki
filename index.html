@@ -170,10 +170,10 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" id="alur">
  <div class="wrap">
-  <h2>Alur ±8,5 menit, meminjam pola wayang kulit</h2>
-  <p>Wayang kulit semalam suntuk kita padatkan jadi satu lakon pendek. Setelah diukur dengan musik dan suara dalang, panjangnya ±8,5 menit, belum termasuk jalan L-way.</p>
+  <h2>Alur ±9 menit, meminjam pola wayang kulit</h2>
+  <p>Wayang kulit semalam suntuk kita padatkan jadi satu lakon pendek. Setelah diukur dengan musik dan suara dalang, panjangnya ±9 menit, belum termasuk jalan L-way.</p>
   <div class="flow" id="flow"></div>
-  <p class="note">Menit di atas hanya perkiraan.</p>
+  <p class="note">Menit di atas hanya perkiraan. Bagian bertanda [P] di naskah ikut dimainkan.</p>
  </div>
 </section>
 
@@ -332,7 +332,7 @@ function drawCourt(){
  g+=`<text x="${X(-1.3)+14}" y="${Y(-1)+4}" font-size="${fs}" fill="#f6ead7" style="paint-order:stroke;stroke:#7a2e2e;stroke-width:4px">lampu lapangan dimatikan</text>`;
  court.innerHTML=g;
 }
-const flow=[['Bedhol kayon dan jejer',2,'pembuka, raja memberi tugas','#d9a441'],['Mengejar Wajib Pajak',1.5,'yang selalu lenyap','#fde2b0'],['Goro-goro',1.5,'banyolan punakawan','#d2412f'],['Perang',1.5,'melawan Buto Tunggakan','#f3b867'],['Tancep kayon',2,'target tercapai','#d9a441']];
+const flow=[['Bedhol kayon dan jejer',2,'pembuka, raja memberi tugas','#d9a441'],['Mengejar Wajib Pajak',1.5,'yang selalu lenyap','#fde2b0'],['Goro-goro',2,'banyolan punakawan','#d2412f'],['Perang',2,'melawan Buto Tunggakan','#f3b867'],['Tancep kayon',2,'target tercapai','#d9a441']];
 $('#flow').innerHTML=flow.map(f=>`<div style="flex:${f[1]};background:${f[3]}">${f[0]}<small>${f[2]}, ±${String(f[1]).replace('.',',')} mnt</small></div>`).join('');
 
 const U=(id,x,yb,h,ex)=>{const w=h*66/108;return `<use href="#${id}" x="${x-w/2}" y="${yb-h}" width="${w}" height="${h}" fill="#1b0f09" ${ex||''}/>`};
